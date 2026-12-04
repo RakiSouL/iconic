@@ -301,9 +301,23 @@ def unlock(g):
         _set_readonly(p, False)
 
 
+# games no longer in the list: "Restore everything" still puts back the files Iconic changed before
+REMOVED = [
+    {'id': 'minecraft', 'name': 'Minecraft', 'process': ['javaw.exe'], 'cmd_contains': 'minecraft',
+     'config': ['%APPDATA%\\.minecraft\\options.txt']},
+    {'id': 'gta5', 'name': 'GTA V', 'process': ['GTA5.exe', 'GTA5_Enhanced.exe'],
+     'config': ['%DOCUMENTS%\\Rockstar Games\\GTA V\\settings.xml', '%DOCUMENTS%\\Rockstar Games\\GTAV Enhanced\\settings.xml']},
+]
+
+
+def _removed(games):
+    known = {g['id'] for g in games}
+    return [g for g in REMOVED if g['id'] not in known and original_backup(g) and os.path.isfile(_source(g))]
+
+
 def restore_all(games, log):
     n = bad = 0
-    for g in games:
+    for g in list(games) + _removed(games):
         if original_backup(g):
             if restore(g, log):
                 n += 1

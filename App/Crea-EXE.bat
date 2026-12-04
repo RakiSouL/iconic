@@ -47,6 +47,16 @@ if exist build\dist rmdir /s /q build\dist
   main.py
 if errorlevel 1 goto errore
 
+rem Qt parts Iconic does not use: Virtual Keyboard (GPL only) and Quick, QML and PDF, which only serve it
+set QT=build\dist\Iconic\_internal\PySide6
+for %%f in (Qt6VirtualKeyboard.dll Qt6Quick.dll Qt6Qml.dll Qt6QmlModels.dll Qt6QmlMeta.dll Qt6QmlWorkerScript.dll Qt6Pdf.dll plugins\imageformats\qpdf.dll) do (
+  if exist "%QT%\%%f" del /q "%QT%\%%f"
+)
+if exist "%QT%\plugins\platforminputcontexts" rmdir /s /q "%QT%\plugins\platforminputcontexts"
+rem licenses of Iconic and of the libraries inside the EXE
+xcopy /e /i /q /y licenses build\dist\Iconic\licenses >nul
+if exist ..\LICENSE copy /y ..\LICENSE build\dist\Iconic\LICENSE.txt >nul
+
 echo [5/5] Creo lo zip in Versioni...
 if not exist "%OUT%" mkdir "%OUT%"
 powershell -NoProfile -Command "Compress-Archive -Path 'build\dist\Iconic' -DestinationPath '%OUT%\Iconic-%VER%-Windows.zip' -Force"

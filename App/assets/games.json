@@ -106,60 +106,6 @@
     "balanced": {"scale": 3, "view": 3, "textures": 3, "shadows": 1, "effects": 1, "foliage": 1, "post": 1, "aa": 4, "vsync": 0},
     "quality": {"scale": 3, "view": 4, "textures": 4, "shadows": 3, "effects": 3, "foliage": 3, "post": 3, "aa": 4, "vsync": 0}
    }
-  },
-  {
-   "id": "minecraft", "name": "Minecraft Java", "process": ["javaw.exe"], "cmd_contains": "minecraft",
-   "config": ["%APPDATA%\\.minecraft\\options.txt"],
-   "format": "colon", "boost": false,
-   "note": "Works with the official launcher. Close Minecraft before applying. Mods like Sodium add even more FPS.",
-   "controls": [
-    {"id": "graphics", "label": "Graphics", "options": ["Fast", "Fancy", "Fabulous"], "keys": {"graphicsMode": ["0", "1", "2"]}},
-    {"id": "render", "label": "Render distance", "options": ["4", "6", "8", "12", "16", "24"], "keys": {"renderDistance": ["4", "6", "8", "12", "16", "24"]}},
-    {"id": "simulation", "label": "Simulation distance", "options": ["5", "6", "8", "12", "16"], "keys": {"simulationDistance": ["5", "6", "8", "12", "16"]}},
-    {"id": "mipmaps", "label": "Mipmap levels", "options": ["Off", "1", "2", "3", "4"], "keys": {"mipmapLevels": ["0", "1", "2", "3", "4"]}},
-    {"id": "particles", "label": "Particles", "options": ["Minimal", "Decreased", "All"], "keys": {"particles": ["2", "1", "0"]}},
-    {"id": "clouds", "label": "Clouds", "options": ["Off", "Fast", "Fancy"], "keys": {"renderClouds": ["\"false\"", "\"fast\"", "\"true\""]}},
-    {"id": "lighting", "label": "Smooth lighting", "options": ["Off", "On"], "keys": {"ao": ["false", "true"]}},
-    {"id": "shadows", "label": "Entity shadows", "options": ["Off", "On"], "keys": {"entityShadows": ["false", "true"]}},
-    {"id": "biome", "label": "Biome blend", "options": ["Off", "3x3", "5x5", "7x7"], "keys": {"biomeBlendRadius": ["0", "1", "2", "3"]}},
-    {"id": "entities", "label": "Entity distance", "options": ["50%", "75%", "100%"], "keys": {"entityDistanceScaling": ["0.5", "0.75", "1.0"]}},
-    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"enableVsync": ["false", "true"]}},
-    {"id": "fps", "type": "fps", "label": "FPS limit", "key": "maxFps", "fmt": "int", "unlimited": "260"}
-   ],
-   "presets": {
-    "potato": {"graphics": 0, "render": 0, "simulation": 0, "mipmaps": 0, "particles": 0, "clouds": 0, "lighting": 0, "shadows": 0, "biome": 0, "entities": 0, "vsync": 0},
-    "performance": {"graphics": 0, "render": 2, "simulation": 1, "mipmaps": 2, "particles": 1, "clouds": 1, "lighting": 1, "shadows": 0, "biome": 1, "entities": 1, "vsync": 0},
-    "balanced": {"graphics": 1, "render": 3, "simulation": 2, "mipmaps": 4, "particles": 2, "clouds": 1, "lighting": 1, "shadows": 1, "biome": 2, "entities": 2, "vsync": 0},
-    "quality": {"graphics": 1, "render": 4, "simulation": 3, "mipmaps": 4, "particles": 2, "clouds": 2, "lighting": 1, "shadows": 1, "biome": 3, "entities": 2, "vsync": 0}
-   }
-  },
-  {
-   "id": "gta5", "name": "GTA V", "process": ["GTA5.exe", "GTA5_Enhanced.exe"],
-   "config": ["%DOCUMENTS%\\Rockstar Games\\GTA V\\settings.xml", "%DOCUMENTS%\\Rockstar Games\\GTAV Enhanced\\settings.xml"],
-   "format": "xml", "boost": true,
-   "note": "Close the game first. Settings your version does not have are skipped.",
-   "controls": [
-    {"id": "textures", "label": "Textures", "options": ["Normal", "High", "Very high"], "keys": {"TextureQuality": ["0", "1", "2"]}},
-    {"id": "shaders", "label": "Shaders", "options": ["Normal", "High", "Very high"], "keys": {"ShaderQuality": ["0", "1", "2"]}},
-    {"id": "shadows", "label": "Shadows", "options": ["Normal", "High", "Very high"], "keys": {"ShadowQuality": ["1", "2", "3"]}},
-    {"id": "reflections", "label": "Reflections", "options": ["Normal", "High", "Very high", "Ultra"], "keys": {"ReflectionQuality": ["0", "1", "2", "3"]}},
-    {"id": "water", "label": "Water", "options": ["Normal", "High", "Very high"], "keys": {"WaterQuality": ["0", "1", "2"]}},
-    {"id": "particles", "label": "Particles", "options": ["Normal", "High", "Very high"], "keys": {"ParticleQuality": ["0", "1", "2"]}},
-    {"id": "grass", "label": "Grass", "options": ["Normal", "High", "Very high", "Ultra"], "keys": {"GrassQuality": ["0", "1", "2", "3"]}},
-    {"id": "post", "label": "Post-processing", "options": ["Normal", "High", "Very high", "Ultra"], "keys": {"PostFX": ["0", "1", "2", "3"]}},
-    {"id": "ao", "label": "Ambient occlusion", "options": ["Off", "Normal", "High"], "keys": {"SSAO": ["0", "1", "2"]}},
-    {"id": "aa", "label": "Anti-aliasing", "options": ["Off", "2x MSAA", "4x MSAA", "8x MSAA"], "keys": {"MSAA": ["0", "2", "4", "8"]}},
-    {"id": "tess", "label": "Tessellation", "options": ["Off", "Normal", "High", "Very high"], "keys": {"Tessellation": ["0", "1", "2", "3"]}},
-    {"id": "density", "label": "Population density", "options": ["0%", "50%", "100%"], "keys": {"CityDensity": ["0.000000", "0.500000", "1.000000"]}},
-    {"id": "distance", "label": "Distance scaling", "options": ["0%", "50%", "100%"], "keys": {"LodScale": ["0.000000", "0.500000", "1.000000"]}},
-    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"VSync": ["0", "1"]}}
-   ],
-   "presets": {
-    "potato": {"textures": 0, "shaders": 0, "shadows": 0, "reflections": 0, "water": 0, "particles": 0, "grass": 0, "post": 0, "ao": 0, "aa": 0, "tess": 0, "density": 0, "distance": 0, "vsync": 0},
-    "performance": {"textures": 1, "shaders": 0, "shadows": 0, "reflections": 0, "water": 0, "particles": 0, "grass": 0, "post": 0, "ao": 0, "aa": 0, "tess": 0, "density": 1, "distance": 1, "vsync": 0},
-    "balanced": {"textures": 1, "shaders": 1, "shadows": 1, "reflections": 1, "water": 1, "particles": 1, "grass": 1, "post": 1, "ao": 1, "aa": 0, "tess": 1, "density": 1, "distance": 1, "vsync": 0},
-    "quality": {"textures": 2, "shaders": 2, "shadows": 2, "reflections": 2, "water": 2, "particles": 2, "grass": 2, "post": 2, "ao": 2, "aa": 1, "tess": 3, "density": 2, "distance": 2, "vsync": 0}
-   }
   }
  ]
 }

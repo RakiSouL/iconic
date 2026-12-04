@@ -1,0 +1,64 @@
+Iconic - third-party software
+=============================
+
+Iconic itself is free software under the MIT license (see LICENSE.txt in the
+program folder). The Windows download also contains the third-party software
+listed below. Each part keeps its own license; the license texts are in this
+"licenses" folder.
+
+
+Qt 6 and Qt for Python (PySide6, Shiboken6)
+-------------------------------------------
+Copyright (C) The Qt Company Ltd. and other contributors.
+License: GNU Lesser General Public License version 3 (LGPL-3.0.txt), which
+adds permissions to the GNU General Public License version 3 (GPL-3.0.txt).
+
+Iconic uses Qt without changes and loads it as separate libraries: the
+Qt6*.dll files and the PySide6 and shiboken6 folders inside "_internal".
+You may replace them with your own build of a compatible version.
+
+Source code of Qt and Qt for Python:
+  https://download.qt.io/official_releases/qt/
+  https://download.qt.io/official_releases/QtForPython/
+  https://code.qt.io/cgit/pyside/pyside-setup.git/
+Qt contains code from other projects under their own licenses (for example
+FreeType, HarfBuzz, libpng, libjpeg, PCRE2 and zlib), listed at
+  https://doc.qt.io/qt-6/licenses-used-in-qt.html
+If a link stops working, open an issue at
+https://github.com/RakiSouL/iconic/issues and we will send you the sources.
+
+
+Python
+------
+Copyright (C) Python Software Foundation.
+License: PSF License Agreement (Python.txt). The same file lists the licenses
+of the libraries that come with Python on Windows, such as OpenSSL (Apache
+License 2.0), libffi, bzip2 and xz.
+Source code: https://www.python.org/downloads/source/
+
+
+psutil
+------
+Copyright (c) 2009, Jay Loden, Dave Daeschler, Giampaolo Rodola.
+License: BSD 3-Clause (psutil.txt).
+Source code: https://github.com/giampaolo/psutil
+
+
+PyInstaller bootloader
+----------------------
+Iconic.exe starts with the PyInstaller bootloader, released under the GNU
+General Public License version 2 with an exception that allows it in
+programs under any license. https://github.com/pyinstaller/pyinstaller
+
+
+Microsoft Visual C++ runtime
+----------------------------
+The files VCRUNTIME140*.dll and MSVCP140*.dll are redistributed under the
+Microsoft Visual Studio license terms for redistributable code.
+
+
+Trademarks
+----------
+Iconic is not affiliated with or endorsed by Microsoft, Epic Games, Valve,
+Electronic Arts, Krafton or any other company. Game names and trademarks
+belong to their owners.

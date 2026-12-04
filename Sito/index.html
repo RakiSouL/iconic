@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iconic for Windows</title>
-<meta name="description" content="Free, open-source Windows app that edits each game's own settings file, textures included, with Potato mode for Fortnite, CS2, Apex, PUBG, Minecraft and GTA V. Plus Windows tweaks, crosshair, color filter, cleaner, auto clicker and macros.">
+<meta name="description" content="Free, open-source Windows app that edits each game's own settings file, textures included, with Potato mode for Fortnite, CS2, Apex Legends and PUBG. Plus Windows tweaks, crosshair, color filter, cleaner, auto clicker and macros.">
 <meta property="og:title" content="Iconic for Windows">
 <meta property="og:description" content="Make your games run on any PC. Free and open source, every change can be undone.">
 <meta property="og:image" content="https://rakisoul.github.io/iconic/img/games.png">
@@ -42,7 +42,7 @@
 
 <section class="band alt" id="games"><div class="wrap">
   <div class="head">
-    <h2>Six games, tuned where their settings live.</h2>
+    <h2>Four games, tuned where their settings live.</h2>
     <p>Iconic reads the file each game writes for its options and changes the values directly, including the ones the game menu hides. You see every line before it changes, and the original file is saved first.</p>
   </div>
   <div class="games">
@@ -51,7 +51,7 @@
         <thead><tr><th>Game</th><th>File Iconic edits</th><th>Options</th></tr></thead>
         <tbody id="files"></tbody>
       </table>
-      <p class="cap">Every game also has an FPS limit and Windows boosts: high CPU priority, the faster graphics card on laptops and fullscreen optimizations off.</p>
+      <p class="cap">Every game also gets Windows boosts: high CPU priority, the faster graphics card on laptops and fullscreen optimizations off. Fortnite and PUBG have an FPS limit too.</p>
     </div>
     <div>
       <table class="matrix">
@@ -122,7 +122,7 @@
 <section class="cta"><div class="wrap">
   <div>
     <h2>Iconic 1.0 is free, for good.</h2>
-    <p>Installer 31 MB or portable zip 43 MB. Windows 10 and 11, 64-bit. MIT license.</p>
+    <p>Installer 25 MB or portable zip 35 MB. Windows 10 and 11, 64-bit. MIT license.</p>
   </div>
   <div class="row">
     <a class="btn btn-main" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Iconic</a>
@@ -134,7 +134,7 @@
 <footer><div class="wrap">
   <a class="brand" href="./"><img src="img/logo.png" alt="">Iconic</a>
   <div class="links"><a href="https://github.com/RakiSouL/iconic">Source code</a><a href="https://github.com/RakiSouL/iconic/issues">Report a problem</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://github.com/RakiSouL/iconic/blob/main/LICENSE">MIT license</a></div>
-  <p class="legal">Iconic is not affiliated with Microsoft, Epic Games, Valve, Electronic Arts, Krafton, Mojang or Rockstar Games. Game names and trademarks belong to their owners.</p>
+  <p class="legal">Iconic is not affiliated with Microsoft, Epic Games, Valve, Electronic Arts or Krafton. Game names and trademarks belong to their owners.</p>
 </div></footer>
 
 <script>
@@ -150,7 +150,7 @@
     `<div><span class="k">${esc(k)}=</span><span class="o">${esc(o)}</span><span class="n">${esc(n)}</span></div>`).join('');
 
   const files = [['Fortnite', 'GameUserSettings.ini', 14], ['Counter-Strike 2', 'cs2_video.txt', 11], ['Apex Legends', 'videoconfig.txt', 7],
-    ['PUBG: Battlegrounds', 'GameUserSettings.ini', 10], ['Minecraft Java', 'options.txt', 12], ['GTA V', 'settings.xml', 14]];
+    ['PUBG: Battlegrounds', 'GameUserSettings.ini', 10]];
   document.getElementById('files').innerHTML = files.map(([g, f, n]) =>
     `<tr><td>${esc(g)}</td><td>${esc(f)}</td><td>${n}</td></tr>`).join('');
 

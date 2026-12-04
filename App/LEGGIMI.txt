@@ -16,9 +16,10 @@ NOVITÀ RISPETTO ALLA 0.5
   Si cambia in Impostazioni > Generale > Lingua (Iconic si riavvia).
 - Finestra arrotondata senza la barra di Windows in alto: si sposta trascinando la parte
   in alto, si ridimensiona dai bordi, doppio clic in alto per ingrandire.
-- Giochi: ora è un vero ottimizzatore. Per Fortnite, Counter-Strike 2, Apex Legends,
-  PUBG, Minecraft e GTA V cambia la grafica dentro il file di impostazioni del gioco,
-  texture comprese. Preset Patata (tutto al minimo), Prestazioni, Bilanciato, Qualità,
+- Giochi: ora è un vero ottimizzatore. Per Fortnite, Counter-Strike 2, Apex Legends
+  e PUBG cambia la grafica dentro il file di impostazioni del gioco, texture comprese.
+  Minecraft e GTA V non ci sono più: "Ripristina tutto" rimette comunque a posto i loro
+  file se Iconic li aveva cambiati. Preset Patata (tutto al minimo), Prestazioni, Bilanciato, Qualità,
   oppure ogni opzione a mano, con "Ora: ..." che mostra il valore attuale.
   Anteprima delle righe che cambiano, copia dell'originale e "Ripristina originale",
   blocco del file (così il gioco non rimette le sue impostazioni), boost di Windows
@@ -46,6 +47,8 @@ iconic\ui\pages\     una pagina = un file (home, tweaks, games, crosshair, color
 iconic\lang\         traduzioni: un file per lingua (it.py, es.py, fr.py, de.py)
 tools\strings.py     controlla le traduzioni: py tools\strings.py
 tools\Iconic.iss     script dell'installer (usato da Crea-Setup.bat)
+licenses\            licenze delle librerie dentro l'EXE (Qt, Python, psutil):
+                     Crea-EXE.bat le copia accanto a Iconic.exe. Non toglierle.
 
 AGGIUNGERE O CORREGGERE UNA TRADUZIONE
 I testi nel codice sono in inglese dentro tr('...'). Ogni file in iconic\lang ha

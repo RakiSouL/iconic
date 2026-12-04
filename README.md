@@ -15,7 +15,7 @@ game graphics optimizer with Potato mode, Windows tweaks, crosshair overlay, col
 
 ## Features
 
-- **Game optimizer** – changes the graphics inside each game's own settings file, textures included, for Fortnite, Counter-Strike 2, Apex Legends, PUBG, Minecraft (Java) and GTA V. Presets *Potato*, *Performance*, *Balanced*, *Quality*, or every option by hand. Preview of the changed lines, automatic backup, "Restore original" and an optional read-only lock.
+- **Game optimizer** – changes the graphics inside each game's own settings file, textures included, for Fortnite, Counter-Strike 2, Apex Legends and PUBG. Presets *Potato*, *Performance*, *Balanced*, *Quality*, or every option by hand. Preview of the changed lines, automatic backup, "Restore original" and an optional read-only lock.
 - **Windows boosts per game** – high CPU priority, the powerful graphics card on laptops, fullscreen optimizations off, plus a color profile and the crosshair that turn on while the game runs.
 - **Windows tweaks** – privacy, gaming and interface tweaks with a restore point and one-click undo.
 - **Crosshair overlay** – shapes, colors, presets and shareable codes; transparent window, no game files touched.
@@ -73,4 +73,6 @@ Texts in the code are English, inside `tr('...')`. Each file in `App/iconic/lang
 
 ## License
 
-[MIT](LICENSE). Iconic is not affiliated with Microsoft, Epic Games, Valve, Electronic Arts, Krafton, Mojang or Rockstar Games.
+[MIT](LICENSE). Iconic is not affiliated with Microsoft, Epic Games, Valve, Electronic Arts or Krafton.
+
+The Windows download also contains Qt and Qt for Python (LGPL 3.0), Python (PSF license) and psutil (BSD license): see [App/licenses](App/licenses/THIRD-PARTY-NOTICES.txt). `Crea-EXE.bat` copies that folder next to `Iconic.exe`.
