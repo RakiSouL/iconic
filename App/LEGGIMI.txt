@@ -1,0 +1,57 @@
+ICONIC 1.0
+
+AVVIO
+- Avvia.bat: la prima volta installa le librerie (PySide6 e psutil), poi apre Iconic.
+  Iconic chiede i permessi di amministratore perché i tweak e i boost dei giochi cambiano Windows.
+- Debug.bat: come Avvia, ma gli errori restano visibili nella finestra nera.
+- Crea-EXE.bat: crea build\dist\Iconic\Iconic.exe e Versioni\Iconic-1.0-Windows.zip.
+- Crea-Setup.bat: crea Versioni\Iconic-1.0-Setup.exe (installa Inno Setup se manca).
+  L'installer sostituisce la 0.5 se è installata.
+- Pubblica.bat: carica il codice su GitHub e crea la release con installer e zip
+  (serve aver fatto una volta  gh auth login).
+- La cartella build\ si può cancellare quando vuoi: si ricrea alla prossima build.
+
+NOVITÀ RISPETTO ALLA 0.5
+- Lingue: inglese di base, più italiano, spagnolo, francese e tedesco.
+  Si cambia in Impostazioni > Generale > Lingua (Iconic si riavvia).
+- Finestra arrotondata senza la barra di Windows in alto: si sposta trascinando la parte
+  in alto, si ridimensiona dai bordi, doppio clic in alto per ingrandire.
+- Giochi: ora è un vero ottimizzatore. Per Fortnite, Counter-Strike 2, Apex Legends,
+  PUBG, Minecraft e GTA V cambia la grafica dentro il file di impostazioni del gioco,
+  texture comprese. Preset Patata (tutto al minimo), Prestazioni, Bilanciato, Qualità,
+  oppure ogni opzione a mano, con "Ora: ..." che mostra il valore attuale.
+  Anteprima delle righe che cambiano, copia dell'originale e "Ripristina originale",
+  blocco del file (così il gioco non rimette le sue impostazioni), boost di Windows
+  (priorità CPU, scheda video potente, ottimizzazioni schermo intero) e profilo
+  colore + mirino automatici quando il gioco parte.
+- Auto Clicker rifatto: grande pulsante Avvia con conto alla rovescia di 3 secondi,
+  velocità pronte (Lento, Normale, Veloce, Turbo) o clic al secondo, clic fisso o dove
+  si trova il mouse, stop a mano / dopo N clic / dopo un tempo, stop se muovi il mouse,
+  tasto rapido "premi per avviare/fermare" o "clicca finché lo tieni premuto".
+- Macro rifatte: elenco a sinistra, pulsante Avvia, registrazione di tasti e clic
+  (Esc per finire), passi aggiunti con un clic (Tasto, Clic, Attesa, Testo, Sposta,
+  Scorri), modificabili con doppio clic e trascinabili per cambiare l'ordine,
+  ripeti una volta / N volte / finché non la fermi, velocità 0.5x-4x.
+- Avviso se un tasto rapido è già usato da mirino, auto clicker o un'altra macro.
+- Esc ferma sempre auto clicker e macro.
+
+COM'È FATTO IL CODICE
+main.py              avvio (chiede i permessi di amministratore)
+assets\              logo, elenco dei tweak (tweaks.json) e dei giochi (games.json)
+iconic\core\         la logica, senza interfaccia: impostazioni, tweak, giochi,
+                     input/macro, pulizia disco, filtro colore, mirino
+iconic\ui\           l'interfaccia: finestra, temi, widget comuni
+iconic\ui\pages\     una pagina = un file (home, tweaks, games, crosshair, color,
+                     cleaner, clicker, macros, settings)
+iconic\lang\         traduzioni: un file per lingua (it.py, es.py, fr.py, de.py)
+tools\strings.py     controlla le traduzioni: py tools\strings.py
+tools\Iconic.iss     script dell'installer (usato da Crea-Setup.bat)
+
+AGGIUNGERE O CORREGGERE UNA TRADUZIONE
+I testi nel codice sono in inglese dentro tr('...'). Ogni file in iconic\lang ha
+"testo inglese": "traduzione". Dopo una modifica lancia  py tools\strings.py :
+deve dire 0 missing e 0 broken per ogni lingua.
+
+SE QUALCOSA NON VA
+Mandami errors.txt dalla cartella dati (Impostazioni > Dati > Cartella dei dati),
+oppure il testo che compare in Debug.bat.

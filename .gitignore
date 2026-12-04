@@ -1,0 +1,7 @@
+# Not published on GitHub
+Archivio/
+Versioni/
+App/build/
+__pycache__/
+*.pyc
+*.spec

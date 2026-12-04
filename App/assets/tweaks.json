@@ -1,0 +1,762 @@
+{
+ "tweaks": [
+  {
+   "id": "endtask",
+   "cat": "System",
+   "name": "End task from the taskbar",
+   "desc": "Adds \"End task\" to the right-click menu of taskbar apps (Windows 11 23H2+).",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+     "name": "TaskbarEndTask",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "consumer",
+   "cat": "System",
+   "name": "No sponsored apps",
+   "desc": "Stops Windows from installing suggested apps (Candy Crush and similar).",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\CloudContent",
+     "name": "DisableWindowsConsumerFeatures",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "widgets",
+   "cat": "System",
+   "name": "Widgets off",
+   "desc": "Turns off the Widgets / News panel.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh",
+     "name": "AllowNewsAndInterests",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "edge",
+   "cat": "System",
+   "name": "Edge without extras",
+   "desc": "Turns off sidebar, shopping assistant and Rewards in Edge. Edge stays installed.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+     "name": "HubsSidebarEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+     "name": "EdgeShoppingAssistantEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+     "name": "StartupBoostEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+     "name": "PersonalizationReportingEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Edge",
+     "name": "ShowMicrosoftRewards",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "brave",
+   "cat": "System",
+   "name": "Brave without extras",
+   "desc": "Turns off Rewards, Wallet, VPN and Leo AI. Brave will show \"managed by your organization\".",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+     "name": "BraveRewardsDisabled",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+     "name": "BraveWalletDisabled",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+     "name": "BraveVPNDisabled",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\BraveSoftware\\Brave",
+     "name": "BraveAIChatEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "bgapps",
+   "cat": "System",
+   "name": "Background apps off",
+   "desc": "Stops Store apps from running in the background. Fewer notifications from closed apps.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+     "name": "GlobalUserDisabled",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+     "name": "BackgroundAppGlobalToggle",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "adid",
+   "cat": "Privacy",
+   "name": "Advertising ID off",
+   "desc": "Turns off the ID used for personalized ads.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo",
+     "name": "Enabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "tips",
+   "cat": "Privacy",
+   "name": "No tips and ads",
+   "desc": "Turns off suggestions and sponsored content in Start and Settings.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "SystemPaneSuggestionsEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "SubscribedContent-338388Enabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "SubscribedContent-338389Enabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+     "name": "SubscribedContent-310093Enabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "websearch",
+   "cat": "Privacy",
+   "name": "Search without web results",
+   "desc": "Removes web (Bing) results from Windows search.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\Explorer",
+     "name": "DisableSearchBoxSuggestions",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "activity",
+   "cat": "Privacy",
+   "name": "Activity history off",
+   "desc": "Stops Windows from recording and syncing your activity (Timeline).",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+     "name": "EnableActivityFeed",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+     "name": "PublishUserActivities",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+     "name": "UploadUserActivities",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "telemetry",
+   "cat": "Privacy",
+   "name": "Minimal telemetry",
+   "desc": "Lowers data collection to the minimum allowed (\"Required\" on Home/Pro).",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+     "name": "AllowTelemetry",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+     "name": "DoNotShowFeedbackNotifications",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "location",
+   "cat": "Privacy",
+   "name": "Location off",
+   "desc": "Denies location system-wide and stops map updates.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\CapabilityAccessManager\\ConsentStore\\location",
+     "name": "Value",
+     "value": "Deny",
+     "type": "String",
+     "opt": false
+    },
+    {
+     "path": "HKLM\\SYSTEM\\Maps",
+     "name": "AutoUpdateEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "winai",
+   "cat": "Privacy",
+   "name": "Windows AI and Recall off",
+   "desc": "Turns off AI data analysis (Recall) with a policy. Removes nothing.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI",
+     "name": "DisableAIDataAnalysis",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "copilot",
+   "cat": "Privacy",
+   "name": "Copilot off",
+   "desc": "Turns off Windows Copilot with a user policy.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot",
+     "name": "TurnOffWindowsCopilot",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "gamemode",
+   "cat": "Gaming",
+   "name": "Game Mode",
+   "desc": "Limits background activity while you play. The effect varies from PC to PC.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\GameBar",
+     "name": "AutoGameModeEnabled",
+     "value": 1,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "gamedvr",
+   "cat": "Gaming",
+   "name": "Game DVR off",
+   "desc": "Turns off background clip recording of Xbox Game Bar.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\System\\GameConfigStore",
+     "name": "GameDVR_Enabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+     "name": "AppCaptureEnabled",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "mouseaccel",
+   "cat": "Gaming",
+   "name": "Mouse acceleration off",
+   "desc": "More consistent aim. Needs a new sign-in to Windows.",
+   "risk": "low",
+   "rec": true,
+   "reboot": true,
+   "changes": [
+    {
+     "path": "HKCU\\Control Panel\\Mouse",
+     "name": "MouseSpeed",
+     "value": "0",
+     "type": "String",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Control Panel\\Mouse",
+     "name": "MouseThreshold1",
+     "value": "0",
+     "type": "String",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Control Panel\\Mouse",
+     "name": "MouseThreshold2",
+     "value": "0",
+     "type": "String",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "hags",
+   "cat": "Gaming",
+   "name": "Hardware GPU scheduling",
+   "desc": "Turns on HAGS. Helps on some GPUs, not on others: measure. Needs a restart.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": true,
+   "changes": [
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+     "name": "HwSchMode",
+     "value": 2,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "ultimate",
+   "cat": "Gaming",
+   "name": "Ultimate Performance plan",
+   "desc": "Creates and activates the most aggressive power plan. Desktops only: more power and heat. Small FPS gain.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": false,
+   "changes": [],
+   "action": "ultimate"
+  },
+  {
+   "id": "fileext",
+   "cat": "Interface",
+   "name": "Show file extensions",
+   "desc": "Shows .exe, .txt and the other extensions: safer.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "HideFileExt",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "startdelay",
+   "cat": "Interface",
+   "name": "Start apps without delay",
+   "desc": "Removes the delay Windows adds before starting apps at sign-in.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+     "name": "StartupDelayInMSec",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "transparency",
+   "cat": "Interface",
+   "name": "Window transparency off",
+   "desc": "Turns off Windows transparency effects. Slightly lighter on the GPU.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+     "name": "EnableTransparency",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "visualfx",
+   "cat": "Interface",
+   "name": "Fewer animations",
+   "desc": "Sets \"Best performance\" and removes window and taskbar animations.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+     "name": "VisualFXSetting",
+     "value": 2,
+     "type": "DWord",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Control Panel\\Desktop\\WindowMetrics",
+     "name": "MinAnimate",
+     "value": "0",
+     "type": "String",
+     "opt": false
+    },
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+     "name": "TaskbarAnimations",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "gallery",
+   "cat": "Interface",
+   "name": "Hide Gallery",
+   "desc": "Removes \"Gallery\" from the File Explorer side panel (Windows 11).",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+     "name": "System.IsPinnedToNameSpaceTree",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "classicmenu",
+   "cat": "Interface",
+   "name": "Classic right-click menu",
+   "desc": "Brings back the full Windows 10 menu. Needs a new sign-in.",
+   "risk": "low",
+   "rec": false,
+   "reboot": true,
+   "changes": [],
+   "action": "classicmenu"
+  },
+  {
+   "id": "ipv4",
+   "cat": "Advanced",
+   "name": "Prefer IPv4",
+   "desc": "Makes IPv4 preferred over IPv6 without turning it off. Can help with some servers. Needs a restart.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": true,
+   "changes": [
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+     "name": "DisabledComponents",
+     "value": 32,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "services",
+   "cat": "Advanced",
+   "name": "Unneeded services to manual",
+   "desc": "Downloaded Maps, Fax, Retail Demo, network Media Player and Geolocation. Needs a restart.",
+   "risk": "low",
+   "rec": false,
+   "reboot": true,
+   "changes": [
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\MapsBroker",
+     "name": "Start",
+     "value": 3,
+     "type": "DWord",
+     "opt": true
+    },
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\Fax",
+     "name": "Start",
+     "value": 3,
+     "type": "DWord",
+     "opt": true
+    },
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\RetailDemo",
+     "name": "Start",
+     "value": 3,
+     "type": "DWord",
+     "opt": true
+    },
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WMPNetworkSvc",
+     "name": "Start",
+     "value": 3,
+     "type": "DWord",
+     "opt": true
+    },
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\lfsvc",
+     "name": "Start",
+     "value": 3,
+     "type": "DWord",
+     "opt": true
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "wsearch",
+   "cat": "Advanced",
+   "name": "Search indexing off",
+   "desc": "Turns off Windows Search: searching files becomes slower. Needs a restart.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": true,
+   "changes": [
+    {
+     "path": "HKLM\\SYSTEM\\CurrentControlSet\\Services\\WSearch",
+     "name": "Start",
+     "value": 4,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "storagesense",
+   "cat": "Advanced",
+   "name": "Storage Sense off",
+   "desc": "Turns off the automatic space cleanup.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy",
+     "name": "01",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "hibernate",
+   "cat": "Advanced",
+   "name": "Hibernation off",
+   "desc": "Frees the space of hiberfil.sys and turns off Fast Startup.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": false,
+   "changes": [],
+   "action": "hibernate"
+  },
+  {
+   "id": "reserved",
+   "cat": "Advanced",
+   "name": "Reserved storage off",
+   "desc": "Frees about 7 GB kept for updates. May fail while updates are pending.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": false,
+   "changes": [],
+   "action": "reserved"
+  },
+  {
+   "id": "restorepoint",
+   "cat": "Maintenance",
+   "name": "Create a restore point",
+   "desc": "Creates a Windows restore point now.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [],
+   "action": "restorepoint"
+  },
+  {
+   "id": "diskcleanup",
+   "cat": "Maintenance",
+   "name": "Windows Disk Cleanup",
+   "desc": "Opens the Disk Cleanup tool on the system drive.",
+   "risk": "low",
+   "rec": false,
+   "reboot": false,
+   "changes": [],
+   "action": "diskcleanup"
+  },
+  {
+   "id": "temp",
+   "cat": "Maintenance",
+   "name": "Empty temporary files",
+   "desc": "Deletes the content of the temporary folders. Cannot be undone; files in use are kept.",
+   "risk": "medium",
+   "rec": false,
+   "reboot": false,
+   "changes": [],
+   "action": "temp"
+  }
+ ]
+}

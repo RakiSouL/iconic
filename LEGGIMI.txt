@@ -1,0 +1,33 @@
+ICONIC - COME È ORGANIZZATA QUESTA CARTELLA
+
+App\        Il programma (versione 1.0). È l'unica cartella su cui lavorare.
+            Avvia.bat        avvia Iconic
+            Debug.bat        avvia Iconic mostrando gli errori in una finestra
+            Crea-EXE.bat     crea Iconic.exe e lo zip in Versioni
+            Crea-Setup.bat   crea l'installer in Versioni (dopo Crea-EXE.bat)
+            Dentro App c'è un LEGGIMI.txt con le novità e com'è fatto il codice.
+
+Versioni\   I file pronti da dare agli altri: installer (Setup.exe) e zip,
+            con il numero di versione nel nome. Le nuove build finiscono qui.
+
+Sito\       Il sito web in inglese (HTML + CSS + screenshot in Sito\img).
+            È pubblicato con GitHub Pages: ogni volta che lo carichi su GitHub
+            si aggiorna da solo in un paio di minuti.
+
+Archivio\   La vecchia versione 0.5 com'era, solo per consultazione.
+            Non serve per far funzionare la 1.0: si può anche cancellare.
+
+LOGO.png    Il logo grande originale.
+
+README.md, LICENSE, .gitignore, .github\
+            File per GitHub: presentazione del progetto, licenza MIT, l'elenco
+            di cosa NON va online (Archivio, Versioni, build) e la pubblicazione del sito.
+
+PUBBLICARE UNA NUOVA VERSIONE
+1. Alza il numero in App\iconic\__init__.py (VERSION = '1.1').
+2. App\Crea-EXE.bat, poi App\Crea-Setup.bat.
+3. App\Pubblica.bat: carica il codice su GitHub e crea la release con installer e zip.
+   Il pulsante "Download" del sito punta sempre all'ultima release.
+
+Le tue impostazioni (temi, macro, mirini, profili colore...) non stanno qui ma in
+%APPDATA%\Iconic: la 1.0 le legge e le converte da sola, anche quelle della 0.5.

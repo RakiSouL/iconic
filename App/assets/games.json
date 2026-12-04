@@ -1,0 +1,165 @@
+{
+ "_info": "Games for the Games page. Each control changes one or more lines of the game's own config file. Iconic only edits lines that already exist in the file, so a wrong or old key is simply skipped.",
+ "games": [
+  {
+   "id": "fortnite", "name": "Fortnite", "process": ["FortniteClient-Win64-Shipping.exe"],
+   "config": ["%LOCALAPPDATA%\\FortniteGame\\Saved\\Config\\WindowsClient\\GameUserSettings.ini"],
+   "format": "ini", "boost": true,
+   "note": "Fortnite rewrites this file when it closes: apply with the game closed. Lock the file to stop the game from changing it back.",
+   "controls": [
+    {"id": "rhi", "label": "Rendering mode", "options": ["Performance", "DirectX 11", "DirectX 12"],
+     "keys": {"PreferredRHI": ["dx11", "dx11", "dx12"], "PreferredFeatureLevel": ["es31", "sm5", "sm6"]}},
+    {"id": "scale", "label": "3D resolution", "options": ["50%", "67%", "75%", "85%", "100%"],
+     "keys": {"sg.ResolutionQuality": ["50.000000", "67.000000", "75.000000", "85.000000", "100.000000"]}},
+    {"id": "view", "label": "View distance", "options": ["Near", "Medium", "Far", "Epic"], "keys": {"sg.ViewDistanceQuality": ["0", "1", "2", "3"]}},
+    {"id": "textures", "label": "Textures", "options": ["Low", "Medium", "High", "Epic"], "keys": {"sg.TextureQuality": ["0", "1", "2", "3"]}},
+    {"id": "shadows", "label": "Shadows", "options": ["Off", "Medium", "High", "Epic"], "keys": {"sg.ShadowQuality": ["0", "1", "2", "3"]}},
+    {"id": "lighting", "label": "Lighting and reflections", "options": ["Low", "Medium", "High", "Epic"],
+     "keys": {"sg.GlobalIlluminationQuality": ["0", "1", "2", "3"], "sg.ReflectionQuality": ["0", "1", "2", "3"]}},
+    {"id": "effects", "label": "Effects", "options": ["Low", "Medium", "High", "Epic"], "keys": {"sg.EffectsQuality": ["0", "1", "2", "3"]}},
+    {"id": "post", "label": "Post-processing", "options": ["Low", "Medium", "High", "Epic"], "keys": {"sg.PostProcessQuality": ["0", "1", "2", "3"]}},
+    {"id": "aa", "label": "Anti-aliasing", "options": ["Off", "Medium", "High", "Epic"], "keys": {"sg.AntiAliasingQuality": ["0", "1", "2", "3"]}},
+    {"id": "meshes", "label": "Meshes and foliage", "options": ["Low", "Medium", "High", "Epic"],
+     "keys": {"sg.FoliageQuality": ["0", "1", "2", "3"], "sg.ShadingQuality": ["0", "1", "2", "3"]}},
+    {"id": "grass", "label": "Grass", "options": ["Off", "On"], "keys": {"bShowGrass": ["False", "True"]}},
+    {"id": "blur", "label": "Motion blur", "options": ["Off", "On"], "keys": {"bMotionBlur": ["False", "True"]}},
+    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"bUseVSync": ["False", "True"]}},
+    {"id": "fps", "type": "fps", "label": "FPS limit", "key": "FrameRateLimit", "fmt": "float6", "unlimited": "0"}
+   ],
+   "presets": {
+    "potato": {"rhi": 0, "scale": 1, "view": 0, "textures": 0, "shadows": 0, "lighting": 0, "effects": 0, "post": 0, "aa": 0, "meshes": 0, "grass": 0, "blur": 0, "vsync": 0},
+    "performance": {"rhi": 0, "scale": 4, "view": 3, "textures": 1, "shadows": 0, "lighting": 0, "effects": 0, "post": 0, "aa": 0, "meshes": 0, "grass": 0, "blur": 0, "vsync": 0},
+    "balanced": {"rhi": 1, "scale": 4, "view": 3, "textures": 2, "shadows": 1, "lighting": 1, "effects": 1, "post": 1, "aa": 1, "meshes": 1, "grass": 1, "blur": 0, "vsync": 0},
+    "quality": {"rhi": 2, "scale": 4, "view": 3, "textures": 3, "shadows": 3, "lighting": 3, "effects": 3, "post": 3, "aa": 3, "meshes": 3, "grass": 1, "blur": 0, "vsync": 0}
+   }
+  },
+  {
+   "id": "cs2", "name": "Counter-Strike 2", "process": ["cs2.exe"],
+   "config": ["%STEAM%\\userdata\\*\\730\\local\\cfg\\cs2_video.txt"],
+   "format": "kv", "boost": true,
+   "note": "Changes the Steam account that played last. Close CS2 first. To cap FPS use fps_max in the console.",
+   "controls": [
+    {"id": "shadows", "label": "Shadows", "options": ["Low", "Medium", "High", "Very high"], "keys": {"setting.videocfg_shadow_quality": ["0", "1", "2", "3"]}},
+    {"id": "dynshadows", "label": "Dynamic shadows", "options": ["Sun only", "All"], "keys": {"setting.videocfg_dynamic_shadows": ["0", "1"]}},
+    {"id": "textures", "label": "Textures", "options": ["Low", "Medium", "High"], "keys": {"setting.videocfg_texture_detail": ["0", "1", "2"]}},
+    {"id": "filtering", "label": "Texture filtering", "options": ["Bilinear", "Trilinear", "2x", "4x", "8x", "16x"],
+     "keys": {"setting.r_texturefilteringquality": ["0", "1", "2", "3", "4", "5"]}},
+    {"id": "shaders", "label": "Shaders", "options": ["Low", "High"], "keys": {"setting.shaderquality": ["0", "1"]}},
+    {"id": "particles", "label": "Particles", "options": ["Low", "Medium", "High", "Very high"], "keys": {"setting.videocfg_particle_detail": ["0", "1", "2", "3"]}},
+    {"id": "ao", "label": "Ambient occlusion", "options": ["Off", "Medium", "High"], "keys": {"setting.videocfg_ao_detail": ["0", "1", "2"]}},
+    {"id": "aa", "label": "Anti-aliasing", "options": ["Off", "CMAA2", "2x MSAA", "4x MSAA", "8x MSAA"],
+     "keys": {"setting.msaa_samples": ["0", "0", "2", "4", "8"], "setting.r_csgo_cmaa_enable": ["0", "1", "0", "0", "0"]}},
+    {"id": "fsr", "label": "FidelityFX upscaling", "options": ["Off", "Ultra quality", "Quality", "Balanced", "Performance"],
+     "keys": {"setting.videocfg_fsr_detail": ["0", "1", "2", "3", "4"]}},
+    {"id": "reflex", "label": "NVIDIA Reflex", "options": ["Off", "On", "On + Boost"], "keys": {"setting.r_low_latency": ["0", "1", "2"]}},
+    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"setting.mat_vsync": ["0", "1"]}}
+   ],
+   "presets": {
+    "potato": {"shadows": 0, "dynshadows": 0, "textures": 0, "filtering": 0, "shaders": 0, "particles": 0, "ao": 0, "aa": 0, "fsr": 0, "reflex": 1, "vsync": 0},
+    "performance": {"shadows": 1, "dynshadows": 1, "textures": 1, "filtering": 2, "shaders": 0, "particles": 0, "ao": 0, "aa": 2, "fsr": 0, "reflex": 1, "vsync": 0},
+    "balanced": {"shadows": 2, "dynshadows": 1, "textures": 2, "filtering": 3, "shaders": 1, "particles": 1, "ao": 1, "aa": 3, "fsr": 0, "reflex": 1, "vsync": 0},
+    "quality": {"shadows": 3, "dynshadows": 1, "textures": 2, "filtering": 5, "shaders": 1, "particles": 3, "ao": 2, "aa": 3, "fsr": 0, "reflex": 1, "vsync": 0}
+   }
+  },
+  {
+   "id": "apex", "name": "Apex Legends", "process": ["r5apex.exe", "r5apex_dx12.exe"],
+   "config": ["%USERPROFILE%\\Saved Games\\Respawn\\Apex\\local\\videoconfig.txt"],
+   "format": "kv", "boost": true,
+   "note": "Close Apex first. To cap FPS use +fps_max in the launch options.",
+   "controls": [
+    {"id": "aa", "label": "Anti-aliasing", "options": ["Off", "TSAA"], "keys": {"setting.mat_antialias_mode": ["0", "12"]}},
+    {"id": "shadows", "label": "Shadows", "options": ["Off", "On"], "keys": {"setting.shadow_enable": ["0", "1"], "setting.csm_enabled": ["0", "1"]}},
+    {"id": "ao", "label": "Ambient occlusion", "options": ["Off", "On"], "keys": {"setting.ssao_enabled": ["0", "1"]}},
+    {"id": "volumetric", "label": "Volumetric lighting", "options": ["Off", "On"], "keys": {"setting.volumetric_lighting": ["0", "1"]}},
+    {"id": "models", "label": "Model detail", "options": ["Low", "Medium", "High"], "keys": {"setting.r_lod_switch_scale": ["0.6", "0.8", "1"]}},
+    {"id": "effects", "label": "Effects", "options": ["Low", "Medium", "High"], "keys": {"setting.particle_cpu_level": ["0", "1", "2"]}},
+    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"setting.mat_vsync_mode": ["0", "1"]}}
+   ],
+   "presets": {
+    "potato": {"aa": 0, "shadows": 0, "ao": 0, "volumetric": 0, "models": 0, "effects": 0, "vsync": 0},
+    "performance": {"aa": 0, "shadows": 0, "ao": 0, "volumetric": 0, "models": 0, "effects": 0, "vsync": 0},
+    "balanced": {"aa": 1, "shadows": 1, "ao": 0, "volumetric": 0, "models": 1, "effects": 1, "vsync": 0},
+    "quality": {"aa": 1, "shadows": 1, "ao": 1, "volumetric": 1, "models": 2, "effects": 2, "vsync": 0}
+   }
+  },
+  {
+   "id": "pubg", "name": "PUBG: Battlegrounds", "process": ["TslGame.exe"],
+   "config": ["%LOCALAPPDATA%\\TslGame\\Saved\\Config\\WindowsNoEditor\\GameUserSettings.ini"],
+   "format": "ini", "boost": true,
+   "note": "With Potato, far enemies and grass can appear later: decide if it suits you.",
+   "controls": [
+    {"id": "scale", "label": "Screen scale", "options": ["70%", "80%", "90%", "100%", "120%"],
+     "keys": {"sg.ResolutionQuality": ["70.000000", "80.000000", "90.000000", "100.000000", "120.000000"]}},
+    {"id": "view", "label": "View distance", "options": ["Very low", "Low", "Medium", "High", "Ultra"], "keys": {"sg.ViewDistanceQuality": ["0", "1", "2", "3", "4"]}},
+    {"id": "textures", "label": "Textures", "options": ["Very low", "Low", "Medium", "High", "Ultra"], "keys": {"sg.TextureQuality": ["0", "1", "2", "3", "4"]}},
+    {"id": "shadows", "label": "Shadows", "options": ["Very low", "Low", "Medium", "High", "Ultra"], "keys": {"sg.ShadowQuality": ["0", "1", "2", "3", "4"]}},
+    {"id": "effects", "label": "Effects", "options": ["Very low", "Low", "Medium", "High", "Ultra"], "keys": {"sg.EffectsQuality": ["0", "1", "2", "3", "4"]}},
+    {"id": "foliage", "label": "Foliage", "options": ["Very low", "Low", "Medium", "High", "Ultra"], "keys": {"sg.FoliageQuality": ["0", "1", "2", "3", "4"]}},
+    {"id": "post", "label": "Post-processing", "options": ["Very low", "Low", "Medium", "High", "Ultra"], "keys": {"sg.PostProcessQuality": ["0", "1", "2", "3", "4"]}},
+    {"id": "aa", "label": "Anti-aliasing", "options": ["Very low", "Low", "Medium", "High", "Ultra"], "keys": {"sg.AntiAliasingQuality": ["0", "1", "2", "3", "4"]}},
+    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"bUseVSync": ["False", "True"]}},
+    {"id": "fps", "type": "fps", "label": "FPS limit", "key": "FrameRateLimit", "fmt": "float6", "unlimited": "0"}
+   ],
+   "presets": {
+    "potato": {"scale": 1, "view": 0, "textures": 0, "shadows": 0, "effects": 0, "foliage": 0, "post": 0, "aa": 0, "vsync": 0},
+    "performance": {"scale": 3, "view": 2, "textures": 2, "shadows": 0, "effects": 0, "foliage": 0, "post": 0, "aa": 4, "vsync": 0},
+    "balanced": {"scale": 3, "view": 3, "textures": 3, "shadows": 1, "effects": 1, "foliage": 1, "post": 1, "aa": 4, "vsync": 0},
+    "quality": {"scale": 3, "view": 4, "textures": 4, "shadows": 3, "effects": 3, "foliage": 3, "post": 3, "aa": 4, "vsync": 0}
+   }
+  },
+  {
+   "id": "minecraft", "name": "Minecraft Java", "process": ["javaw.exe"], "cmd_contains": "minecraft",
+   "config": ["%APPDATA%\\.minecraft\\options.txt"],
+   "format": "colon", "boost": false,
+   "note": "Works with the official launcher. Close Minecraft before applying. Mods like Sodium add even more FPS.",
+   "controls": [
+    {"id": "graphics", "label": "Graphics", "options": ["Fast", "Fancy", "Fabulous"], "keys": {"graphicsMode": ["0", "1", "2"]}},
+    {"id": "render", "label": "Render distance", "options": ["4", "6", "8", "12", "16", "24"], "keys": {"renderDistance": ["4", "6", "8", "12", "16", "24"]}},
+    {"id": "simulation", "label": "Simulation distance", "options": ["5", "6", "8", "12", "16"], "keys": {"simulationDistance": ["5", "6", "8", "12", "16"]}},
+    {"id": "mipmaps", "label": "Mipmap levels", "options": ["Off", "1", "2", "3", "4"], "keys": {"mipmapLevels": ["0", "1", "2", "3", "4"]}},
+    {"id": "particles", "label": "Particles", "options": ["Minimal", "Decreased", "All"], "keys": {"particles": ["2", "1", "0"]}},
+    {"id": "clouds", "label": "Clouds", "options": ["Off", "Fast", "Fancy"], "keys": {"renderClouds": ["\"false\"", "\"fast\"", "\"true\""]}},
+    {"id": "lighting", "label": "Smooth lighting", "options": ["Off", "On"], "keys": {"ao": ["false", "true"]}},
+    {"id": "shadows", "label": "Entity shadows", "options": ["Off", "On"], "keys": {"entityShadows": ["false", "true"]}},
+    {"id": "biome", "label": "Biome blend", "options": ["Off", "3x3", "5x5", "7x7"], "keys": {"biomeBlendRadius": ["0", "1", "2", "3"]}},
+    {"id": "entities", "label": "Entity distance", "options": ["50%", "75%", "100%"], "keys": {"entityDistanceScaling": ["0.5", "0.75", "1.0"]}},
+    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"enableVsync": ["false", "true"]}},
+    {"id": "fps", "type": "fps", "label": "FPS limit", "key": "maxFps", "fmt": "int", "unlimited": "260"}
+   ],
+   "presets": {
+    "potato": {"graphics": 0, "render": 0, "simulation": 0, "mipmaps": 0, "particles": 0, "clouds": 0, "lighting": 0, "shadows": 0, "biome": 0, "entities": 0, "vsync": 0},
+    "performance": {"graphics": 0, "render": 2, "simulation": 1, "mipmaps": 2, "particles": 1, "clouds": 1, "lighting": 1, "shadows": 0, "biome": 1, "entities": 1, "vsync": 0},
+    "balanced": {"graphics": 1, "render": 3, "simulation": 2, "mipmaps": 4, "particles": 2, "clouds": 1, "lighting": 1, "shadows": 1, "biome": 2, "entities": 2, "vsync": 0},
+    "quality": {"graphics": 1, "render": 4, "simulation": 3, "mipmaps": 4, "particles": 2, "clouds": 2, "lighting": 1, "shadows": 1, "biome": 3, "entities": 2, "vsync": 0}
+   }
+  },
+  {
+   "id": "gta5", "name": "GTA V", "process": ["GTA5.exe", "GTA5_Enhanced.exe"],
+   "config": ["%DOCUMENTS%\\Rockstar Games\\GTA V\\settings.xml", "%DOCUMENTS%\\Rockstar Games\\GTAV Enhanced\\settings.xml"],
+   "format": "xml", "boost": true,
+   "note": "Close the game first. Settings your version does not have are skipped.",
+   "controls": [
+    {"id": "textures", "label": "Textures", "options": ["Normal", "High", "Very high"], "keys": {"TextureQuality": ["0", "1", "2"]}},
+    {"id": "shaders", "label": "Shaders", "options": ["Normal", "High", "Very high"], "keys": {"ShaderQuality": ["0", "1", "2"]}},
+    {"id": "shadows", "label": "Shadows", "options": ["Normal", "High", "Very high"], "keys": {"ShadowQuality": ["1", "2", "3"]}},
+    {"id": "reflections", "label": "Reflections", "options": ["Normal", "High", "Very high", "Ultra"], "keys": {"ReflectionQuality": ["0", "1", "2", "3"]}},
+    {"id": "water", "label": "Water", "options": ["Normal", "High", "Very high"], "keys": {"WaterQuality": ["0", "1", "2"]}},
+    {"id": "particles", "label": "Particles", "options": ["Normal", "High", "Very high"], "keys": {"ParticleQuality": ["0", "1", "2"]}},
+    {"id": "grass", "label": "Grass", "options": ["Normal", "High", "Very high", "Ultra"], "keys": {"GrassQuality": ["0", "1", "2", "3"]}},
+    {"id": "post", "label": "Post-processing", "options": ["Normal", "High", "Very high", "Ultra"], "keys": {"PostFX": ["0", "1", "2", "3"]}},
+    {"id": "ao", "label": "Ambient occlusion", "options": ["Off", "Normal", "High"], "keys": {"SSAO": ["0", "1", "2"]}},
+    {"id": "aa", "label": "Anti-aliasing", "options": ["Off", "2x MSAA", "4x MSAA", "8x MSAA"], "keys": {"MSAA": ["0", "2", "4", "8"]}},
+    {"id": "tess", "label": "Tessellation", "options": ["Off", "Normal", "High", "Very high"], "keys": {"Tessellation": ["0", "1", "2", "3"]}},
+    {"id": "density", "label": "Population density", "options": ["0%", "50%", "100%"], "keys": {"CityDensity": ["0.000000", "0.500000", "1.000000"]}},
+    {"id": "distance", "label": "Distance scaling", "options": ["0%", "50%", "100%"], "keys": {"LodScale": ["0.000000", "0.500000", "1.000000"]}},
+    {"id": "vsync", "label": "V-Sync", "options": ["Off", "On"], "keys": {"VSync": ["0", "1"]}}
+   ],
+   "presets": {
+    "potato": {"textures": 0, "shaders": 0, "shadows": 0, "reflections": 0, "water": 0, "particles": 0, "grass": 0, "post": 0, "ao": 0, "aa": 0, "tess": 0, "density": 0, "distance": 0, "vsync": 0},
+    "performance": {"textures": 1, "shaders": 0, "shadows": 0, "reflections": 0, "water": 0, "particles": 0, "grass": 0, "post": 0, "ao": 0, "aa": 0, "tess": 0, "density": 1, "distance": 1, "vsync": 0},
+    "balanced": {"textures": 1, "shaders": 1, "shadows": 1, "reflections": 1, "water": 1, "particles": 1, "grass": 1, "post": 1, "ao": 1, "aa": 0, "tess": 1, "density": 1, "distance": 1, "vsync": 0},
+    "quality": {"textures": 2, "shaders": 2, "shadows": 2, "reflections": 2, "water": 2, "particles": 2, "grass": 2, "post": 2, "ao": 2, "aa": 1, "tess": 3, "density": 2, "distance": 2, "vsync": 0}
+   }
+  }
+ ]
+}

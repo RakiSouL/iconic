@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Iconic for Windows</title>
+<meta name="description" content="Free, open-source Windows app that edits each game's own settings file, textures included, with Potato mode for Fortnite, CS2, Apex, PUBG, Minecraft and GTA V. Plus Windows tweaks, crosshair, color filter, cleaner, auto clicker and macros.">
+<meta property="og:title" content="Iconic for Windows">
+<meta property="og:description" content="Make your games run on any PC. Free and open source, every change can be undone.">
+<meta property="og:image" content="https://rakisoul.github.io/iconic/img/games.png">
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="img/logo.png" alt="">Iconic</a>
+  <nav aria-label="Sections"><a href="#games">Games</a><a href="#windows">Windows</a><a href="#tools">Tools</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><a href="https://github.com/RakiSouL/iconic">GitHub</a></nav>
+  <a class="btn btn-main btn-sm" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe">Download</a>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div class="hero-text">
+    <h1>Make your games run on any PC.</h1>
+    <p class="lead">Iconic rewrites each game's own settings file, textures included, cleans up Windows and adds the tools gamers install one by one. Free, open source, and every change can be undone.</p>
+  </div>
+  <div class="get">
+    <a class="btn btn-main" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
+    <a class="btn btn-ghost" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Windows.zip">Portable zip</a>
+    <small>Version 1.0 for Windows 10 and 11, 64-bit. In English, Italiano, Español, Français and Deutsch.</small>
+  </div>
+  <div class="pic">
+    <img class="shot" src="img/games.png" width="1140" height="780" alt="Iconic with the Potato preset selected for Fortnite">
+    <div class="file" aria-label="Lines Iconic changes in Fortnite's settings file">
+      <div class="file-head"><span class="tag">Potato</span><b>GameUserSettings.ini</b><span>Fortnite, from Quality to Potato</span></div>
+      <div class="diff" id="diff"></div>
+    </div>
+  </div>
+</div>
+
+<section class="band alt" id="games"><div class="wrap">
+  <div class="head">
+    <h2>Six games, tuned where their settings live.</h2>
+    <p>Iconic reads the file each game writes for its options and changes the values directly, including the ones the game menu hides. You see every line before it changes, and the original file is saved first.</p>
+  </div>
+  <div class="games">
+    <div>
+      <table class="files">
+        <thead><tr><th>Game</th><th>File Iconic edits</th><th>Options</th></tr></thead>
+        <tbody id="files"></tbody>
+      </table>
+      <p class="cap">Every game also has an FPS limit and Windows boosts: high CPU priority, the faster graphics card on laptops and fullscreen optimizations off.</p>
+    </div>
+    <div>
+      <table class="matrix">
+        <thead><tr><th>Fortnite</th><th class="on">Potato</th><th>Performance</th><th>Balanced</th><th>Quality</th></tr></thead>
+        <tbody id="matrix"></tbody>
+      </table>
+      <p class="cap">What each preset sets in Fortnite. Pick one, then change any single option by hand.</p>
+    </div>
+  </div>
+  <div class="facts">
+    <div><h3>Backup before the first change</h3><p>"Restore original" puts back the file exactly as it was, byte for byte.</p></div>
+    <div><h3>Lock the file</h3><p>Some games rewrite their settings on exit. Iconic can make the file read-only so yours stay.</p></div>
+    <div><h3>Profiles that follow the game</h3><p>A color profile and the crosshair turn on when the game starts and off when it closes.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="windows"><div class="wrap win">
+  <img class="shot" src="img/tweaks.png" width="1140" height="780" alt="Windows tweaks page in Iconic">
+  <div>
+    <h2>34 Windows tweaks, each one reversible.</h2>
+    <p class="mute">Turn on what you want and press Apply. Iconic saves the original values, can create a restore point first, and marks which tweaks are recommended and which need care.</p>
+    <div class="cats" id="cats"></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="tools"><div class="wrap">
+  <div class="head">
+    <h2>And the tools you would install one by one.</h2>
+    <p>Each one is a page in the same app, with its own hotkey. Esc always stops the auto clicker and every macro.</p>
+  </div>
+  <div class="tools">
+    <div class="tool-list" role="tablist" aria-label="Tools" id="toolList"></div>
+    <div class="tool-view" id="toolView">
+      <img class="on" src="img/crosshair.png" width="1140" height="780" alt="Crosshair editor in Iconic">
+      <img src="img/color.png" width="1140" height="780" alt="Color filter in Iconic">
+      <img src="img/cleaner.png" width="1140" height="780" alt="Cleaner in Iconic">
+      <img src="img/clicker.png" width="1140" height="780" alt="Auto clicker in Iconic">
+      <img src="img/macros.png" width="1140" height="780" alt="Macro editor in Iconic">
+      <img src="img/themes.png" width="1140" height="780" alt="Themes in Iconic settings">
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="safety"><div class="wrap">
+  <div class="head">
+    <h2>What Iconic changes, and how to undo it.</h2>
+    <p>No account and no internet connection. Settings and backups stay on your PC, and one button puts everything back.</p>
+  </div>
+  <table class="undo">
+    <thead><tr><th>Area</th><th>What changes</th><th>How to undo</th></tr></thead>
+    <tbody id="undo"></tbody>
+  </table>
+  <p class="note">Everything at once: Settings, Data, <b>Restore everything</b>. Your settings are in <code>%APPDATA%\Iconic</code>.</p>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap faq">
+  <h2>Questions</h2>
+  <div>
+    <details><summary>Windows says "Windows protected your PC". Is Iconic safe?</summary><p>Iconic is not code-signed yet, so SmartScreen does not recognize it. Choose "More info", then "Run anyway". The whole source code is public on GitHub, so anyone can check what it does.</p></details>
+    <details><summary>Why does it ask for administrator rights?</summary><p>Windows tweaks and game boosts change system settings, and Windows allows that only to administrators.</p></details>
+    <details><summary>Can I use it in games with anti-cheat?</summary><p>The game optimizer edits only the settings file the game itself writes, like changing options in its menu. The crosshair is a transparent window and never touches the game. The auto clicker and macros simulate input, which some games forbid. Check the rules of each game: you use Iconic at your own risk.</p></details>
+    <details><summary>My game is not in the list.</summary><p>The Windows tweaks, crosshair, color filter and the other tools work with any game. For new games in the optimizer, ask on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a>.</p></details>
+    <details><summary>Does Iconic collect data?</summary><p>No. It has no account, never connects to the internet and keeps everything on your PC.</p></details>
+    <details><summary>Something does not work. Where do I report it?</summary><p>Open an issue on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a> and describe what happened. The file errors.txt in the data folder (Settings, Data) helps a lot.</p></details>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <div>
+    <h2>Iconic 1.0 is free, for good.</h2>
+    <p>Installer 31 MB or portable zip 43 MB. Windows 10 and 11, 64-bit. MIT license.</p>
+  </div>
+  <div class="row">
+    <a class="btn btn-main" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Iconic</a>
+    <a class="btn btn-ghost" href="https://github.com/RakiSouL/iconic/releases">All versions</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="./"><img src="img/logo.png" alt="">Iconic</a>
+  <div class="links"><a href="https://github.com/RakiSouL/iconic">Source code</a><a href="https://github.com/RakiSouL/iconic/issues">Report a problem</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://github.com/RakiSouL/iconic/blob/main/LICENSE">MIT license</a></div>
+  <p class="legal">Iconic is not affiliated with Microsoft, Epic Games, Valve, Electronic Arts, Krafton, Mojang or Rockstar Games. Game names and trademarks belong to their owners.</p>
+</div></footer>
+
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+  // Fortnite, Quality -> Potato, as Iconic writes it
+  const diff = [['PreferredRHI', 'dx12', 'dx11'], ['PreferredFeatureLevel', 'sm6', 'es31'], ['sg.ResolutionQuality', '100.000000', '67.000000'],
+    ['sg.ViewDistanceQuality', '3', '0'], ['sg.TextureQuality', '3', '0'], ['sg.ShadowQuality', '3', '0'], ['sg.GlobalIlluminationQuality', '3', '0'],
+    ['sg.ReflectionQuality', '3', '0'], ['sg.EffectsQuality', '3', '0'], ['sg.PostProcessQuality', '3', '0'], ['sg.AntiAliasingQuality', '3', '0'],
+    ['sg.FoliageQuality', '3', '0'], ['sg.ShadingQuality', '3', '0'], ['bShowGrass', 'True', 'False']];
+  document.getElementById('diff').innerHTML = diff.map(([k, o, n]) =>
+    `<div><span class="k">${esc(k)}=</span><span class="o">${esc(o)}</span><span class="n">${esc(n)}</span></div>`).join('');
+
+  const files = [['Fortnite', 'GameUserSettings.ini', 14], ['Counter-Strike 2', 'cs2_video.txt', 11], ['Apex Legends', 'videoconfig.txt', 7],
+    ['PUBG: Battlegrounds', 'GameUserSettings.ini', 10], ['Minecraft Java', 'options.txt', 12], ['GTA V', 'settings.xml', 14]];
+  document.getElementById('files').innerHTML = files.map(([g, f, n]) =>
+    `<tr><td>${esc(g)}</td><td>${esc(f)}</td><td>${n}</td></tr>`).join('');
+
+  // [setting, highest level, [label, level] for Potato, Performance, Balanced, Quality]
+  const matrix = [['3D resolution', 4, [['67%', 1], ['100%', 4], ['100%', 4], ['100%', 4]]],
+    ['View distance', 3, [['Near', 0], ['Epic', 3], ['Epic', 3], ['Epic', 3]]],
+    ['Textures', 3, [['Low', 0], ['Medium', 1], ['High', 2], ['Epic', 3]]],
+    ['Shadows', 3, [['Off', 0], ['Off', 0], ['Medium', 1], ['Epic', 3]]],
+    ['Effects', 3, [['Low', 0], ['Low', 0], ['Medium', 1], ['Epic', 3]]],
+    ['Post-processing', 3, [['Low', 0], ['Low', 0], ['Medium', 1], ['Epic', 3]]],
+    ['Anti-aliasing', 3, [['Off', 0], ['Off', 0], ['Medium', 1], ['Epic', 3]]],
+    ['Grass', 1, [['Off', 0], ['Off', 0], ['On', 1], ['On', 1]]]];
+  document.getElementById('matrix').innerHTML = matrix.map(([name, max, cells]) =>
+    `<tr><td>${esc(name)}</td>` + cells.map(([t, l], i) =>
+      `<td${i === 0 ? ' class="on"' : ''}>${esc(t)}<span class="lvl" aria-hidden="true">${Array.from({length: max}, (_, j) => `<i${j < l ? ' class="f"' : ''}></i>`).join('')}</span></td>`).join('') + '</tr>').join('');
+
+  const cats = [[8, 'Privacy', 'Advertising ID, telemetry, web results in search, Recall and Copilot'],
+    [6, 'System', 'No sponsored apps, Widgets off, End task in the taskbar, background apps'],
+    [6, 'Interface', 'Classic right-click menu, file extensions, fewer animations, no startup delay'],
+    [6, 'Advanced', 'Hibernation, reserved storage, search indexing, unneeded services'],
+    [5, 'Gaming', 'Game Mode, Game DVR off, mouse acceleration off, GPU scheduling, Ultimate Performance'],
+    [3, 'Maintenance', 'Restore point, Disk Cleanup, temporary files']];
+  document.getElementById('cats').innerHTML = cats.map(([n, t, d]) =>
+    `<div><b>${n}</b><strong>${esc(t)}</strong><span>${esc(d)}</span></div>`).join('');
+
+  const icons = {
+    crosshair: '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+    color: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
+    cleaner: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
+    clicker: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v6"/>',
+    macros: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
+    themes: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>'};
+  const tools = [['crosshair', 'Crosshair', '6 shapes, 8 presets, outline, dot and ring. Share it as a code.', 'crosshair.png'],
+    ['color', 'Color filter', 'Vibrance, contrast, brightness and temperature on any graphics card.', 'color.png'],
+    ['cleaner', 'Cleaner', '9 kinds of cache and temporary files, and a map of what fills each drive.', 'cleaner.png'],
+    ['clicker', 'Auto clicker', '0.1 to 100 clicks per second, toggle or hold hotkey, fixed point or cursor.', 'clicker.png'],
+    ['macros', 'Macros', 'Record or build: keys, clicks, waits, text, moves and scrolls, at up to 4x speed.', 'macros.png'],
+    ['themes', 'Themes', '15 themes plus Automatic, accent colors, fonts, corners and density.', 'themes.png']];
+  const list = document.getElementById('toolList'), shots = document.querySelectorAll('#toolView img');
+  list.innerHTML = tools.map(([id, name, desc], i) =>
+    `<button class="tool" role="tab" data-i="${i}" aria-selected="${i === 0}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[id]}</svg><b>${esc(name)}</b><span>${esc(desc)}</span></button>`).join('');
+  list.addEventListener('click', e => {
+    const b = e.target.closest('.tool');
+    if (!b) return;
+    list.querySelectorAll('.tool').forEach(x => x.setAttribute('aria-selected', x === b));
+    shots.forEach((s, i) => s.classList.toggle('on', i === +b.dataset.i));
+  });
+
+  const undo = [['Game graphics', "Values in the game's own settings file", 'Restore original puts back the copy saved before the first change'],
+    ['Windows tweaks', 'Registry values, services and the power plan', 'Undo one tweak or Restore all. One-off actions such as emptying temporary files cannot be undone'],
+    ['Game boosts', 'CPU priority, graphics card preference and fullscreen flag for that game', 'Turn the switch off'],
+    ['Color filter', 'Screen colors through the Windows Magnification API, only while Iconic runs', 'Turn it off or close Iconic'],
+    ['Crosshair', 'A transparent window on top of the screen. No game files, no game memory', 'Hide it with its hotkey'],
+    ['Cleaner', 'Deletes cache and temporary files. Never documents or programs', 'Cannot be undone, and the files are recreated when needed'],
+    ['Auto clicker and macros', 'Simulated mouse and keyboard input', 'Esc stops everything at once']];
+  document.getElementById('undo').innerHTML = undo.map(([a, w, u]) =>
+    `<tr><td>${esc(a)}</td><td>${esc(w)}</td><td${u.startsWith('Cannot') ? ' class="no"' : ''}>${esc(u)}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
