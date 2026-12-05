@@ -30,16 +30,39 @@ copy /y "%SETUP%" "%TMPD%\Iconic-Setup.exe" >nul
 copy /y "%ZIP%" "%TMPD%\Iconic-Windows.zip" >nul
 gh release view v%VER% >nul 2>&1
 if errorlevel 1 (
-  gh release create v%VER% "%TMPD%\Iconic-Setup.exe" "%TMPD%\Iconic-Windows.zip" --title "Iconic %VER%" --generate-notes
-) else (
-  gh release upload v%VER% "%TMPD%\Iconic-Setup.exe" "%TMPD%\Iconic-Windows.zip" --clobber
+  gh release create v%VER% --title "Iconic %VER%" --generate-notes
+  if errorlevel 1 goto errore
 )
-if errorlevel 1 goto errore
+rem --clobber toglie prima i file vecchi: se il caricamento si ferma a meta' la release resta vuota
+rem e i download del sito danno 404. Per questo riprova fino a 3 volte e alla fine controlla.
+set TRY=0
+:carica
+set /a TRY+=1
+gh release upload v%VER% "%TMPD%\Iconic-Setup.exe" "%TMPD%\Iconic-Windows.zip" --clobber
+if not errorlevel 1 goto controlla
+if %TRY% lss 3 (
+  echo Caricamento non riuscito, riprovo fra 10 secondi ^(%TRY% di 3^)...
+  timeout /t 10 /nobreak >nul
+  goto carica
+)
+goto vuota
+
+:controlla
+set /a NA=0
+for /f %%n in ('gh release view v%VER% --json assets --jq ".assets | length"') do set /a NA=%%n 2>nul
+if %NA% lss 2 goto vuota
 rmdir /s /q "%TMPD%"
 echo.
 echo FATTO. Il sito si aggiorna da solo in un paio di minuti.
 pause
 exit /b 0
+
+:vuota
+echo.
+echo ATTENZIONE: la release v%VER% e' rimasta senza installer o zip, quindi i download del sito danno errore.
+echo Controlla la connessione e rilancia subito Pubblica.bat: ricarica i file.
+pause
+exit /b 1
 
 :errore
 echo.
