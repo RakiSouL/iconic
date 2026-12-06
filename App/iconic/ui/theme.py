@@ -134,8 +134,7 @@ WIN_RADIUS = {'square': 4, 'soft': 12, 'round': 16, 'pill': 20}
 DENSITY = {'compact': 0.72, 'normal': 1.0, 'comfy': 1.25}
 
 # Segoe Fluent Icons / Segoe MDL2 Assets
-ICONS = {'home': '', 'tweak': '', 'games': '', 'cross': '', 'color': '', 'disk': '',
-         'clicker': '', 'macros': '', 'settings': '',
+ICONS = {'home': '', 'tweak': '', 'games': '', 'net': '', 'color': '', 'disk': '', 'settings': '',
          'min': '', 'max': '', 'restore': '', 'close': '',
          'add': '', 'delete': '', 'edit': '', 'up': '', 'down': '', 'play': '',
          'stop': '', 'record': '', 'wait': '', 'text': '', 'move': '', 'scroll': '',

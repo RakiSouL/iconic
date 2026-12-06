@@ -1,4 +1,4 @@
-# Reusable widgets: labels, switch, segmented buttons, slider rows, pages, key capture,
+# Reusable widgets: labels, switch, segmented buttons, slider rows, pages,
 # rounded dialogs (ask), progress dialog for batches of jobs and on-screen toasts.
 from PySide6.QtCore import (Qt, QTimer, QThread, Signal, QRectF, QRect, QPoint, QSize, QVariantAnimation, QPropertyAnimation,
                             QEvent)
@@ -8,9 +8,7 @@ from PySide6.QtWidgets import (QApplication, QWidget, QFrame, QLabel, QPushButto
 from . import theme
 from .theme import P
 from ..lang import tr
-from ..core import inputs, system
-
-CAPTURE = {'on': False}     # True while a KeyButton waits for a key: global hotkeys are paused
+from ..core import system
 
 
 def label(text, obj=None, wrap=False):
@@ -339,115 +337,6 @@ class Page(QWidget):
         QTimer.singleShot(0, lambda: QApplication.postEvent(self.scroll, QEvent(QEvent.Type.LayoutRequest)))
 
 
-# ---------------------------------------------------------------- key capture
-class KeyButton(QPushButton):
-    """Click it, then press a key (or a mouse side button). Backspace clears, Esc cancels."""
-    changed = Signal(str, list)
-
-    def __init__(self, name='', mods=None, allow_mods=False, allow_none=True, hotkey=True):
-        super().__init__()
-        self.setObjectName('keycap')
-        self.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.name, self.mods = name or '', list(mods or [])
-        self.allow_mods, self.allow_none, self.hotkey = allow_mods, allow_none, hotkey
-        self.capturing = False
-        self.clicked.connect(self.start)
-        self.refresh()
-
-    def set_key(self, name, mods=None):
-        self.name, self.mods = name or '', list(mods or [])
-        self.refresh()
-
-    def refresh(self):
-        if self.capturing:
-            self.setText(tr('Press a key...'))
-        else:
-            self.setText(inputs.combo_label(self.name, self.mods) if self.name else tr('None'))
-        self.setProperty('capturing', self.capturing)
-        self.style().unpolish(self)
-        self.style().polish(self)
-
-    def start(self):
-        if self.capturing:
-            return
-        self.capturing = True
-        CAPTURE['on'] = True
-        self.refresh()
-        self.setFocus()
-        self.grabKeyboard()
-        self.grabMouse()
-        self.setToolTip(tr('Press a key. Backspace = none, Esc = cancel.'))
-
-    def stop(self):
-        if not self.capturing:
-            return
-        self.capturing = False
-        self.releaseKeyboard()
-        self.releaseMouse()
-        QTimer.singleShot(250, lambda: CAPTURE.update(on=False))
-        self.refresh()
-
-    def _done(self, name, mods=()):
-        self.name, self.mods = name, list(mods)
-        self.stop()
-        self.changed.emit(self.name, self.mods)
-
-    def event(self, e):
-        if getattr(self, 'capturing', False) and e.type() == QEvent.Type.KeyPress:
-            self._key(e)
-            return True
-        return super().event(e)
-
-    def _key(self, e):
-        vk = e.nativeVirtualKey()
-        if vk == 0x1B:
-            self.stop()
-            return
-        if vk in (0x08, 0x2E) and self.allow_none:
-            self._done('', [])
-            return
-        name = inputs.VK_NAMES.get(vk, '')
-        if name in inputs.MODIFIERS:
-            if not self.allow_mods:
-                self._done(name, [])
-            return
-        if not name:
-            return
-        mods = []
-        if self.allow_mods:
-            m = e.modifiers()
-            if m & Qt.KeyboardModifier.ControlModifier:
-                mods.append('Ctrl')
-            if m & Qt.KeyboardModifier.ShiftModifier:
-                mods.append('Shift')
-            if m & Qt.KeyboardModifier.AltModifier:
-                mods.append('Alt')
-        self._done(name, mods)
-
-    def keyReleaseEvent(self, e):
-        if self.capturing and self.allow_mods:
-            name = inputs.VK_NAMES.get(e.nativeVirtualKey(), '')
-            if name in inputs.MODIFIERS:
-                self._done(name, [])
-                return
-        super().keyReleaseEvent(e)
-
-    def mousePressEvent(self, e):
-        if not self.capturing:
-            return super().mousePressEvent(e)
-        b = e.button()
-        if b == Qt.MouseButton.MiddleButton:
-            self._done('Mouse middle', [])
-        elif b == Qt.MouseButton.BackButton:
-            self._done('Mouse 4', [])
-        elif b == Qt.MouseButton.ForwardButton:
-            self._done('Mouse 5', [])
-        else:
-            self.stop()
-
-    def focusOutEvent(self, e):
-        self.stop()
-        super().focusOutEvent(e)
 
 
 # ---------------------------------------------------------------- rounded dialogs

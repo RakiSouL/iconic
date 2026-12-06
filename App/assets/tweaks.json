@@ -480,6 +480,44 @@
    "action": "ultimate"
   },
   {
+   "id": "netthrottle",
+   "cat": "Network",
+   "name": "Network throttling off",
+   "desc": "Windows stops limiting network traffic while sound or video plays. Can help online games that run next to music or Discord.",
+   "risk": "low",
+   "rec": true,
+   "reboot": true,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+     "name": "NetworkThrottlingIndex",
+     "value": 4294967295,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
+   "id": "deliveryopt",
+   "cat": "Network",
+   "name": "No update sharing",
+   "desc": "Windows Update stops sending pieces of updates to other PCs on the internet, so it does not use your upload while you play.",
+   "risk": "low",
+   "rec": true,
+   "reboot": false,
+   "changes": [
+    {
+     "path": "HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+     "name": "DODownloadMode",
+     "value": 0,
+     "type": "DWord",
+     "opt": false
+    }
+   ],
+   "action": null
+  },
+  {
    "id": "fileext",
    "cat": "Interface",
    "name": "Show file extensions",

@@ -382,10 +382,10 @@ class SettingsPage(Page):
         setting_row(l, tr('Page at startup'), '', self.start_combo, True)
         setting_row(l, tr('Remember size and position'), tr('Opens the window where you left it.'), self._switch('remember_window'))
         setting_row(l, tr('Keep running when I close the window'),
-                    tr('Color filter, crosshair, hotkeys and game profiles keep working from the icon near the clock.'),
+                    tr('Color filter and game profiles keep working from the icon near the clock.'),
                     self._switch('tray'))
         setting_row(l, tr('Start with Windows'),
-                    tr('Opens Iconic in the background when you turn on the PC, so filter, crosshair and hotkeys are ready.'),
+                    tr('Opens Iconic in the background when you turn on the PC, so the color filter and game profiles are ready.'),
                     self._switch('autostart', self.on_autostart))
         lay.addWidget(c)
 
@@ -397,7 +397,7 @@ class SettingsPage(Page):
         test.clicked.connect(lambda: toast(tr('This is how notices look'), 'cross'))
         r.addWidget(test)
         r.addWidget(self._switch('toasts', lambda on: self.win.apply_look()))
-        setting_row(l, tr('On-screen notices'), tr('A small notice at the top when you use a hotkey or a game profile starts.'), r, True)
+        setting_row(l, tr('On-screen notices'), tr('A small notice at the top when a game profile starts.'), r, True)
         setting_row(l, tr('Give priority to games'), tr('Iconic uses less CPU while you play (low priority). Recommended.'),
                     self._switch('low_priority', system.set_priority))
         lay.addWidget(c)
@@ -440,7 +440,7 @@ class SettingsPage(Page):
             b = QPushButton(text)
             b.clicked.connect(fn)
             r.addWidget(b)
-        setting_row(l, tr('Backup copy'), tr('Save or load look, color profiles, crosshairs, macros and game options in a file.'), r, True)
+        setting_row(l, tr('Backup copy'), tr('Save or load look, color profiles and game options in a file.'), r, True)
         b = QPushButton(tr('Reset look'))
         b.clicked.connect(self.reset_look)
         setting_row(l, tr('Default look'), tr('Theme, colors, fonts and menu go back to how they were at the first start.'), b)
@@ -502,7 +502,7 @@ class SettingsPage(Page):
         merged = cfgmod.merge(cfgmod.DEFAULTS, clean)
         cfgmod.upgrade(merged, clean if str(data.get('_iconic', '0')).startswith('0.') else dict(clean, settings_version=1))
         merged.update(keep)
-        merged['settings_version'] = 1
+        merged['settings_version'] = 2
         self.s.clear()
         self.s.update(merged)
         cfgmod.save(self.s)

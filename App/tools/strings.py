@@ -42,21 +42,18 @@ def from_data():
             for c in g['controls']:
                 out.append(c['label'])
                 out += [o for o in c.get('options', []) if re.search('[A-Za-z]{2}', o)]
-    from iconic.core import tweaks, crosshair, color, inputs, disk
+    from iconic.core import tweaks, color, disk
     out += list(tweaks.CATEGORIES)
-    out += [n for n, _ in crosshair.PRESETS]
     out += list(color.PRESET_NAMES.values())
-    out += ['[key] ' + w for w in inputs.WORDS]
     out += [h for h in disk.HINTS.values() if h]
     from iconic.ui import theme
     out += [t['name'] for t in theme.THEMES.values()]
     from iconic.ui import window
     out += [name for _, name, _ in window.PAGES]
-    from iconic.ui.pages import games, clicker, macros, settings
+    from iconic.ui.pages import games, settings, connection
+    out += list(connection.ADVICE.values()) + list(connection.KINDS.values())
     for name, desc in list(games.PRESET_INFO.values()) + list(games.BOOST_INFO.values()):
         out += [name, desc]
-    out += [n for n, _ in clicker.SPEEDS]
-    out += [t for _, t in macros.ADD] + list(macros.TITLES.values())
     out += [n for n, _ in settings.SettingsPage.TABS]
     return out
 

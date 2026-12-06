@@ -1,6 +1,6 @@
 # Main window: frameless with rounded corners and a soft shadow, own minimize/maximize/close buttons,
 # drag from the empty top area or the side menu, resize from the edges. Also: side menu, tray icon,
-# global hotkeys, game watcher, color filter and crosshair overlay.
+# game watcher and color filter.
 import os, sys, ctypes, threading
 from PySide6.QtCore import Qt, QTimer, QSize, QByteArray, QRectF, QPoint, QVariantAnimation, QEasingCurve, QPropertyAnimation, QProcess
 from PySide6.QtGui import QColor, QPainter, QPen, QIcon, QPixmap, QAction, QGuiApplication, QCursor
@@ -8,26 +8,21 @@ from PySide6.QtWidgets import (QApplication, QWidget, QFrame, QLabel, QPushButto
                                QButtonGroup, QSystemTrayIcon, QMenu, QGraphicsOpacityEffect)
 from .. import asset, VERSION
 from ..lang import tr
-from ..core import settings as cfg, tweaks, games, system, autostart
+from ..core import settings as cfg, tweaks, games, system, autostart, nvidia, net
 from ..core.color import ColorEngine, PRESETS as COLOR_PRESETS
-from ..core import inputs
 from . import theme
 from .theme import P
-from .widgets import label, ask, run_batch, summarize, toast, CAPTURE, _toast
-from .overlay import CrosshairOverlay
+from .widgets import label, ask, run_batch, summarize, toast, _toast
 from .pages.home import HomePage
 from .pages.tweaks import TweaksPage
 from .pages.games import GamesPage
-from .pages.crosshair import CrosshairPage
 from .pages.color import ColorPage
+from .pages.connection import ConnectionPage
 from .pages.cleaner import CleanerPage
-from .pages.clicker import ClickerPage
-from .pages.macros import MacrosPage
 from .pages.settings import SettingsPage
 
 PAGES = [('home', 'Home', HomePage), ('tweak', 'Tweaks', TweaksPage), ('games', 'Games', GamesPage),
-         ('cross', 'Crosshair', CrosshairPage), ('color', 'Color', ColorPage), ('disk', 'Cleaner', CleanerPage),
-         ('clicker', 'Auto Clicker', ClickerPage), ('macros', 'Macros', MacrosPage)]
+         ('net', 'Connection', ConnectionPage), ('color', 'Color', ColorPage), ('disk', 'Cleaner', CleanerPage)]
 
 
 class SideBar(QFrame):
@@ -91,7 +86,6 @@ class MainWindow(QWidget):
         self.tweaks = tweaks.load_catalog()
         self.games = games.load_games()
         self.color = ColorEngine()
-        self.overlay = CrosshairOverlay()
         self.auto_active = {}
         self.hk_state = {}
         self.quitting = self.ready = self._max = False
@@ -163,9 +157,6 @@ class MainWindow(QWidget):
             self.tray.show()
             self._menu = menu
 
-        self.t_hot = QTimer(self)
-        self.t_hot.timeout.connect(self.poll_hotkeys)
-        self.t_hot.start(20)
         self.t_watch = QTimer(self)
         self.t_watch.timeout.connect(self.watch_games)
         self.t_watch.start(2000)
@@ -183,7 +174,6 @@ class MainWindow(QWidget):
         self.apply_look()
         system.set_priority(bool(s.get('low_priority', True)))
         self.apply_color()
-        self.sync_overlay()
         start = s.get('start_page', 'home')
         if start == 'last':
             start = s.get('last_page', 'home')
@@ -436,81 +426,13 @@ class MainWindow(QWidget):
             except Exception:
                 system.log_error('window style')
 
-    # ------------------------------------------------------------ hotkeys
-    def poll_hotkeys(self):
-        binds = []
-        if not self.pages['macros'].is_recording():     # while recording, keys belong to the macro
-            binds.append((self.s.get('crosshair_hotkey', 'F8'), self.toggle_crosshair, None))
-            for key in ('clicker', 'macros'):
-                try:
-                    binds += self.pages[key].hotkeys()
-                except Exception:
-                    system.log_error('hotkeys ' + key)
-        binds.append(('Esc', self.stop_all, None))
-        names = {b[0] for b in binds if b[0]}
-        now = {}
-        for n in names:
-            now[n] = inputs.name_down(n)
-        if CAPTURE['on'] or not self.ready:
-            self.hk_state.update(now)
-            return
-        for name, press, release in binds:
-            if not name:
-                continue
-            was, down = self.hk_state.get(name, False), now[name]
-            try:
-                if down and not was and press:
-                    press()
-                elif was and not down and release:
-                    release()
-            except Exception:
-                system.log_error('hotkey ' + name)
-        self.hk_state.update(now)
-
-    def hotkey_owner(self, name, me):
-        """Who else uses this hotkey ('' if nobody). me: 'cross', 'clicker' or the id of a macro."""
-        if not name:
-            return ''
-        uses = [('cross', tr('Crosshair'), self.s.get('crosshair_hotkey')),
-                ('clicker', tr('Auto Clicker'), self.s['clicker'].get('hotkey'))]
-        for m in self.s['macros']:
-            uses.append((m.get('id'), tr('Macro "{name}"', name=m.get('name', '')), m.get('hotkey')))
-        for key, who, k in uses:
-            if k == name and key != me:
-                return who
-        return ''
-
-    def stop_all(self):
-        stopped = False
-        for key in ('clicker', 'macros'):
-            try:
-                stopped = self.pages[key].stop_all() or stopped
-            except Exception:
-                system.log_error('stop ' + key)
-        if stopped:
-            toast(tr('Stopped with Esc'), 'stop')
-
-    # ------------------------------------------------------------ color filter and crosshair
+    # ------------------------------------------------------------ color filter
     def apply_color(self):
         c = self.s['color']
         if self.s['color_on']:
             return self.color.apply(c['sat'], c['bri'], c['con'], c['temp'], self.s.get('color_monitor', 'all'))
         self.color.reset()
         return True
-
-    def sync_overlay(self):
-        self.overlay.update_cfg(self.s['crosshair'])
-        if self.s['crosshair_on']:
-            self.overlay.show()
-        else:
-            self.overlay.hide()
-
-    def toggle_crosshair(self):
-        self.s['crosshair_on'] = not self.s['crosshair_on']
-        cfg.save(self.s)
-        self.sync_overlay()
-        self.pages['cross'].sw.set_silent(self.s['crosshair_on'])
-        toast(tr('Crosshair on') if self.s['crosshair_on'] else tr('Crosshair off'), 'cross')
 
     # ------------------------------------------------------------ games started / closed
     def profile_values(self, name):
@@ -534,34 +456,43 @@ class MainWindow(QWidget):
                 vals = self.profile_values(gs.get('color_profile', '')) if gs.get('color_profile') else None
                 if vals:
                     self.color.apply(vals['sat'], vals['bri'], vals['con'], vals['temp'], self.s.get('color_monitor', 'all'))
-                if gs.get('crosshair'):
-                    self.overlay.update_cfg(self.s['crosshair'])
-                    self.overlay.show()
                 toast(tr('{game} profile on', game=g['name']), 'games')
             elif active and not running:
                 del self.auto_active[g['id']]
                 self.apply_color()
-                self.sync_overlay()
         if changed:
             cfg.save(self.s)
 
     # ------------------------------------------------------------ restore everything
     def restore_everything(self):
         if not ask(self, tr('Restore everything?'),
-                   tr('Puts Windows and the game files back to the original values saved by Iconic, and turns off color filter and crosshair.'),
+                   tr('Puts Windows, the game files and the NVIDIA settings back to the original values saved by Iconic, and turns off the color filter.'),
                    tr('Restore'), tr('Cancel')):
             return
 
         def job(log):
             a, b = tweaks.restore_all(self.tweaks, log)
             c, d = games.restore_all(self.games, log)
-            return (b + d) == 0
+            e = 0
+            if any(g.get('nvidia_potato') for g in self.games) and nvidia.available():
+                for g in self.games:
+                    if g.get('nvidia_potato'):
+                        try:
+                            nvidia.restore(g)
+                        except Exception as ex:
+                            log('%s NVIDIA: %s' % (g['name'], ex))
+                            e += 1
+            try:
+                if net.restore_dns():
+                    log(tr('DNS back as before'))
+            except Exception as ex:
+                log('DNS: %s' % ex)
+                e += 1
+            return (b + d + e) == 0
         results = run_batch(self, tr('Restoring'), [(tr('Tweaks and games'), job)])
         self.s['color_on'] = False
-        self.s['crosshair_on'] = False
         cfg.save(self.s)
         self.color.reset()
-        self.overlay.hide()
         for p in self.pages.values():
             p.on_show()
         summarize(self, results, tr('Everything restored'), tr('Windows and the games are back as they were.'))
@@ -631,14 +562,8 @@ class MainWindow(QWidget):
                 cfg.save(self.s)
                 toast(tr('Iconic keeps running near the clock'), 'info')
             return
-        for key in ('clicker', 'macros'):
-            try:
-                self.pages[key].stop_all()
-            except Exception:
-                pass
         self._close_server()
         self.color.shutdown()
-        self.overlay.close()
         if self.tray:
             self.tray.hide()
         e.accept()

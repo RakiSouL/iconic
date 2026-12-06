@@ -3,7 +3,7 @@
 <h1 align="center">Iconic</h1>
 
 <p align="center"><b>More FPS, less noise.</b> A free, open-source Windows app for gamers:<br>
-game graphics optimizer with Potato mode, Windows tweaks, crosshair overlay, color filter, cleaner, auto clicker and macros.</p>
+game graphics optimizer with Potato mode, NVIDIA potato textures, connection test, Windows tweaks, color filter and cleaner.</p>
 
 <p align="center">
   <a href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe"><b>Download the installer</b></a> ·
@@ -16,24 +16,23 @@ game graphics optimizer with Potato mode, Windows tweaks, crosshair overlay, col
 ## Features
 
 - **Game optimizer** – changes the graphics inside each game's own settings file, textures included, for Fortnite, Counter-Strike 2, Apex Legends and PUBG. Presets *Potato*, *Performance*, *Balanced*, *Quality*, or every option by hand. Preview of the changed lines, automatic backup, "Restore original" and an optional read-only lock.
-- **Windows boosts per game** – high CPU priority, the powerful graphics card on laptops, fullscreen optimizations off, plus a color profile and the crosshair that turn on while the game runs.
-- **Windows tweaks** – privacy, gaming and interface tweaks with a restore point and one-click undo.
-- **Crosshair overlay** – shapes, colors, presets and shareable codes; transparent window, no game files touched.
+- **Potato textures (NVIDIA)** – for Fortnite and Apex Legends, sets a high texture LOD bias in the game's NVIDIA driver profile (like NVIDIA Profile Inspector) for flat, clay-like colors; one switch to undo.
+- **Windows boosts per game** – high CPU priority, the powerful graphics card on laptops, fullscreen optimizations off, plus a color profile that turns on while the game runs.
+- **Connection** – line test to the router and the internet (ping, jitter, packet loss) with plain advice, a DNS speed test that switches to the fastest one (with a way back), and network tweaks. It cannot lower the ping to a game server, and says so.
+- **Windows tweaks** – privacy, gaming, network and interface tweaks with a restore point and one-click undo.
 - **Color filter** – vibrance, contrast, brightness and temperature on any GPU, on all screens or on a single monitor; saved profiles.
 - **Cleaner** – cache and temporary files, plus a disk analysis of what fills your drive.
-- **Auto clicker** – up to 100 clicks per second, toggle or hold hotkey, fixed point or cursor, stop after N clicks or a time.
-- **Macros** – record keys and clicks or build them step by step, repeat, speed up, start with a hotkey. Esc always stops everything.
 - **Your look** – rounded frameless window, 15 themes plus Automatic, accent colors, fonts, density and more.
 - **Starts with Windows** in the background (icon near the clock) and **updates itself** after asking you.
 - **5 languages** – English, Italiano, Español, Français, Deutsch.
 
 ## Safety
 
-Iconic saves the original values before every change and can put everything back (*Settings → Data → Restore everything*). It has no account, collects no data and keeps its data in `%APPDATA%\Iconic`. Its only connection is the update check: once a day it asks GitHub for the latest release and, if you accept, downloads the installer and verifies its SHA-256 before running it (*Settings → Data → Look for updates* turns it off).
+Iconic saves the original values before every change and can put everything back (*Settings → Data → Restore everything*). It has no account, collects no data and keeps its data in `%APPDATA%\Iconic`. On its own its only connection is the update check (the line and DNS tests run only when you press them): once a day it asks GitHub for the latest release and, if you accept, downloads the installer and verifies its SHA-256 before running it (*Settings → Data → Look for updates* turns it off).
 
 Windows SmartScreen may warn about the installer because it is not code-signed yet: choose *More info → Run anyway*. Iconic asks for administrator rights because tweaks and game boosts change system settings.
 
-Some games with anti-cheat do not allow overlays or simulated input (auto clicker, macros): respect the rules of the games you play.
+Publishers give no official guarantees about third-party tools: respect the rules of the games you play.
 
 ## Run from source
 
@@ -60,7 +59,7 @@ From the `App` folder:
 App/
   main.py              entry point (asks for administrator rights)
   assets/              logo, tweak catalog (tweaks.json), supported games (games.json)
-  iconic/core/         logic without UI: settings, tweaks, games, input and macros, disk, color, crosshair
+  iconic/core/         logic without UI: settings, tweaks, games, NVIDIA, network, disk, color, updates, autostart
   iconic/ui/           window, themes, shared widgets
   iconic/ui/pages/     one file per page
   iconic/lang/         translations (English is the source language)

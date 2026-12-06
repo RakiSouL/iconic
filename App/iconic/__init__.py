@@ -1,4 +1,4 @@
-# Iconic - Windows tweaks, game optimizer, crosshair, color filter, cleaner, auto clicker and macros.
+# Iconic - Windows tweaks, game optimizer, NVIDIA potato textures, color filter and cleaner.
 #
 # Package layout
 #   iconic/core   logic only, no user interface (settings, tweaks, games, input, disk...)
@@ -8,7 +8,7 @@ import os
 import sys
 
 APP_NAME = 'Iconic'
-VERSION = '1.1'
+VERSION = '1.2'
 
 
 def app_dir():

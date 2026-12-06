@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iconic: free FPS booster and game optimizer for Windows</title>
-<meta name="description" content="Free, open-source FPS booster for Windows. Potato mode for Fortnite, CS2, Apex Legends and PUBG edits each game's own settings file, textures included. Plus Windows tweaks, crosshair overlay, auto clicker and macros.">
+<meta name="description" content="Free, open-source FPS booster for Windows. Potato mode for Fortnite, CS2, Apex Legends and PUBG edits each game's own settings file, textures included. Plus NVIDIA potato textures, a connection test, Windows tweaks, color filter and cleaner.">
 <link rel="canonical" href="https://rakisoul.github.io/iconic/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Iconic">
 <meta property="og:url" content="https://rakisoul.github.io/iconic/">
 <meta property="og:title" content="Iconic: make your games run on any PC">
-<meta property="og:description" content="Free and open-source Windows app: Potato mode for Fortnite, CS2, Apex and PUBG, Windows tweaks, crosshair, auto clicker and macros. Every change can be undone.">
+<meta property="og:description" content="Free and open-source Windows app: Potato mode for Fortnite, CS2, Apex and PUBG, NVIDIA potato textures, connection test, Windows tweaks, color filter and cleaner. Every change can be undone.">
 <meta property="og:image" content="https://rakisoul.github.io/iconic/img/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f1115">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Iconic", "softwareVersion": "1.1",
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Iconic", "softwareVersion": "1.2",
  "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication",
  "description": "Free, open-source FPS booster and game optimizer for Windows.",
  "url": "https://rakisoul.github.io/iconic/", "downloadUrl": "https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe",
@@ -45,7 +45,7 @@
   <div class="get">
     <a class="btn btn-main" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
     <a class="btn btn-ghost" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Windows.zip">Portable zip</a>
-    <small>Version 1.1 for Windows 10 and 11, 64-bit. In English, Italiano, Español, Français and Deutsch.</small>
+    <small>Version 1.2 for Windows 10 and 11, 64-bit. In English, Italiano, Español, Français and Deutsch.</small>
   </div>
   <div class="pic">
     <img class="shot" src="img/games.png" width="1140" height="780" alt="Iconic with the Potato preset selected for Fortnite">
@@ -80,14 +80,14 @@
   <div class="facts">
     <div><h3>Backup before the first change</h3><p>"Restore original" puts back the file exactly as it was, byte for byte.</p></div>
     <div><h3>Lock the file</h3><p>Some games rewrite their settings on exit. Iconic can make the file read-only so yours stay.</p></div>
-    <div><h3>Profiles that follow the game</h3><p>A color profile and the crosshair turn on when the game starts and off when it closes.</p></div>
+    <div><h3>Potato textures on NVIDIA</h3><p>For Fortnite and Apex, one switch sets the game's NVIDIA driver profile for flat, clay-like colors, like NVIDIA Profile Inspector. One switch to undo.</p></div>
   </div>
 </div></section>
 
 <section class="band" id="windows"><div class="wrap win">
   <img class="shot" src="img/tweaks.png" width="1140" height="780" alt="Windows tweaks page in Iconic">
   <div>
-    <h2>34 Windows tweaks, each one reversible.</h2>
+    <h2>36 Windows tweaks, each one reversible.</h2>
     <p class="mute">Turn on what you want and press Apply. Iconic saves the original values, can create a restore point first, and marks which tweaks are recommended and which need care.</p>
     <div class="cats" id="cats"></div>
   </div>
@@ -96,16 +96,14 @@
 <section class="band alt" id="tools"><div class="wrap">
   <div class="head">
     <h2>And the tools you would install one by one.</h2>
-    <p>Each one is a page in the same app, with its own hotkey. Esc always stops the auto clicker and every macro.</p>
+    <p>Each one is a page in the same app. A color profile can turn on by itself when a game starts and off when it closes.</p>
   </div>
   <div class="tools">
     <div class="tool-list" role="tablist" aria-label="Tools" id="toolList"></div>
     <div class="tool-view" id="toolView">
-      <img class="on" src="img/crosshair.png" width="1140" height="780" alt="Crosshair editor in Iconic">
+      <img class="on" src="img/connection.png" width="1140" height="780" alt="Connection page in Iconic">
       <img src="img/color.png" width="1140" height="780" alt="Color filter in Iconic">
       <img src="img/cleaner.png" width="1140" height="780" alt="Cleaner in Iconic">
-      <img src="img/clicker.png" width="1140" height="780" alt="Auto clicker in Iconic">
-      <img src="img/macros.png" width="1140" height="780" alt="Macro editor in Iconic">
       <img src="img/themes.png" width="1140" height="780" alt="Themes in Iconic settings">
     </div>
   </div>
@@ -128,16 +126,17 @@
   <div>
     <details><summary>Windows says "Windows protected your PC". Is Iconic safe?</summary><p>Iconic is not code-signed yet, so SmartScreen does not recognize it. Choose "More info", then "Run anyway". The whole source code is public on GitHub, so anyone can check what it does.</p></details>
     <details><summary>Why does it ask for administrator rights?</summary><p>Windows tweaks and game boosts change system settings, and Windows allows that only to administrators.</p></details>
-    <details><summary>Can I use it in games with anti-cheat?</summary><p>The game optimizer edits only the settings file the game itself writes, like changing options in its menu. The crosshair is a transparent window and never touches the game. The auto clicker and macros simulate input, which some games forbid. Check the rules of each game: you use Iconic at your own risk.</p></details>
-    <details><summary>My game is not in the list.</summary><p>The Windows tweaks, crosshair, color filter and the other tools work with any game. For new games in the optimizer, ask on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a>.</p></details>
-    <details><summary>Does Iconic collect data?</summary><p>No. It has no account and keeps everything on your PC. Its only connection is the daily update check on GitHub, which sends nothing about you and can be turned off in Settings.</p></details>
+    <details><summary>Can I use it in games with anti-cheat?</summary><p>The game optimizer edits only the settings file the game itself writes, like changing options in its menu. The potato textures change the NVIDIA driver profile, never the game. Publishers give no official guarantees: check the rules of each game, you use Iconic at your own risk.</p></details>
+    <details><summary>Can Iconic lower my ping?</summary><p>Not to a game server: ping depends on the distance to the server and on your line. The Connection page shows where a problem is (Wi-Fi, router, line), picks the fastest DNS and turns off what Windows does with your bandwidth.</p></details>
+    <details><summary>My game is not in the list.</summary><p>The Windows tweaks, connection test, color filter and cleaner work with any game. For new games in the optimizer, ask on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a>.</p></details>
+    <details><summary>Does Iconic collect data?</summary><p>No. It has no account and keeps everything on your PC. On its own it only checks GitHub for updates, which sends nothing about you and can be turned off in Settings. The line and DNS tests run only when you press their buttons.</p></details>
     <details><summary>Something does not work. Where do I report it?</summary><p>Open an issue on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a> and describe what happened. The file errors.txt in the data folder (Settings, Data) helps a lot.</p></details>
   </div>
 </div></section>
 
 <section class="cta"><div class="wrap">
   <div>
-    <h2>Iconic 1.1 is free, for good.</h2>
+    <h2>Iconic 1.2 is free, for good.</h2>
     <p>Installer 25 MB or portable zip 35 MB. Windows 10 and 11, 64-bit. MIT license.</p>
   </div>
   <div class="row">
@@ -188,22 +187,19 @@
     [6, 'Interface', 'Classic right-click menu, file extensions, fewer animations, no startup delay'],
     [6, 'Advanced', 'Hibernation, reserved storage, search indexing, unneeded services'],
     [5, 'Gaming', 'Game Mode, Game DVR off, mouse acceleration off, GPU scheduling, Ultimate Performance'],
+    [2, 'Network', 'No network throttling during audio, no update sharing on your upload'],
     [3, 'Maintenance', 'Restore point, Disk Cleanup, temporary files']];
   document.getElementById('cats').innerHTML = cats.map(([n, t, d]) =>
     `<div><b>${n}</b><strong>${esc(t)}</strong><span>${esc(d)}</span></div>`).join('');
 
   const icons = {
-    crosshair: '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>',
+    connection: '<path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>',
     color: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
     cleaner: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
-    clicker: '<rect x="6" y="3" width="12" height="18" rx="6"/><path d="M12 3v6"/>',
-    macros: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>',
     themes: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>'};
-  const tools = [['crosshair', 'Crosshair', '6 shapes, 8 presets, outline, dot and ring. Share it as a code.', 'crosshair.png'],
-    ['color', 'Color filter', 'Vibrance, contrast, brightness and temperature on any graphics card.', 'color.png'],
+  const tools = [['connection', 'Connection', 'A line test with ping, jitter and packet loss to your router and the internet, the fastest DNS in one click, and network tweaks.', 'connection.png'],
+    ['color', 'Color filter', 'Vibrance, contrast, brightness and temperature on any graphics card, on all screens or one monitor.', 'color.png'],
     ['cleaner', 'Cleaner', '9 kinds of cache and temporary files, and a map of what fills each drive.', 'cleaner.png'],
-    ['clicker', 'Auto clicker', '0.1 to 100 clicks per second, toggle or hold hotkey, fixed point or cursor.', 'clicker.png'],
-    ['macros', 'Macros', 'Record or build: keys, clicks, waits, text, moves and scrolls, at up to 4x speed.', 'macros.png'],
     ['themes', 'Themes', '15 themes plus Automatic, accent colors, fonts, corners and density.', 'themes.png']];
   const list = document.getElementById('toolList'), shots = document.querySelectorAll('#toolView img');
   list.innerHTML = tools.map(([id, name, desc], i) =>
@@ -219,9 +215,9 @@
     ['Windows tweaks', 'Registry values, services and the power plan', 'Undo one tweak or Restore all. One-off actions such as emptying temporary files cannot be undone'],
     ['Game boosts', 'CPU priority, graphics card preference and fullscreen flag for that game', 'Turn the switch off'],
     ['Color filter', 'Screen colors through the Windows Magnification API, only while Iconic runs', 'Turn it off or close Iconic'],
-    ['Crosshair', 'A transparent window on top of the screen. No game files, no game memory', 'Hide it with its hotkey'],
-    ['Cleaner', 'Deletes cache and temporary files. Never documents or programs', 'Cannot be undone, and the files are recreated when needed'],
-    ['Auto clicker and macros', 'Simulated mouse and keyboard input', 'Esc stops everything at once']];
+    ['Potato textures (NVIDIA)', "Texture settings in the game's NVIDIA driver profile, for Fortnite and Apex", 'Turn the switch off or Restore everything: the previous values come back'],
+    ['DNS', 'The DNS servers of the network adapter in use, only if you press Use', 'Back to the previous DNS or Restore everything: the DNS from the router or the ones you had come back'],
+    ['Cleaner', 'Deletes cache and temporary files. Never documents or programs', 'Cannot be undone, and the files are recreated when needed']];
   document.getElementById('undo').innerHTML = undo.map(([a, w, u]) =>
     `<tr><td>${esc(a)}</td><td>${esc(w)}</td><td${u.startsWith('Cannot') ? ' class="no"' : ''}>${esc(u)}</td></tr>`).join('');
 }

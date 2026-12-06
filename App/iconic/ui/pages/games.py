@@ -6,7 +6,7 @@ from PySide6.QtCore import Qt, QSize
 from PySide6.QtWidgets import (QWidget, QPushButton, QHBoxLayout, QVBoxLayout, QGridLayout, QComboBox, QFileDialog,
                                QButtonGroup, QSizePolicy)
 from ...lang import tr
-from ...core import settings as cfgmod, games, tweaks, system
+from ...core import settings as cfgmod, games, tweaks, system, nvidia
 from ...core.color import PRESETS as COLOR_PRESETS, PRESET_NAMES as COLOR_NAMES
 from ..widgets import Page, label, help_label, line, Switch, Segmented, ask, run_batch, summarize, toast
 
@@ -237,6 +237,23 @@ class GamesPage(Page):
         l3.addLayout(r)
         self.v.addWidget(c3)
 
+        # NVIDIA driver: potato textures (like NVIDIA Profile Inspector)
+        self.nv_card, ln = self.card()
+        rn = QHBoxLayout()
+        bn = QVBoxLayout()
+        bn.setSpacing(1)
+        bn.addWidget(label(tr('Potato textures (NVIDIA)'), 'h2'))
+        bn.addWidget(label(tr('The NVIDIA driver uses the blurriest textures: flat colors like clay, cleaner view and a few more FPS. '
+                              'It changes the game profile of the driver, not the game files. Works best with the Performance or DirectX 11 mode. '
+                              'Takes effect the next time you start the game.'), 'muted', True))
+        rn.addLayout(bn, 1)
+        self.nv_sw = Switch()
+        self.nv_sw.toggled.connect(self.on_nvidia)
+        rn.addWidget(self.nv_sw)
+        ln.addLayout(rn)
+        self.v.addWidget(self.nv_card)
+        self._nv_ok = None
+
         # Windows boosts
         self.boost_card, l4 = self.card()
         l4.addWidget(label(tr('Windows boosts for this game'), 'h2'))
@@ -272,7 +289,7 @@ class GamesPage(Page):
         b5 = QVBoxLayout()
         b5.setSpacing(1)
         b5.addWidget(label(tr('When the game starts'), 'h2'))
-        b5.addWidget(help_label(tr('Iconic turns on a color profile and the crosshair while the game is open, and turns them off when you close it.')))
+        b5.addWidget(help_label(tr('Iconic turns on a color profile while the game is open, and turns it off when you close it.')))
         r5.addLayout(b5, 1)
         self.auto = Switch()
         self.auto.toggled.connect(self.save_game_opts)
@@ -284,11 +301,6 @@ class GamesPage(Page):
         self.color_combo.setMinimumWidth(200)
         self.color_combo.activated.connect(lambda _: self.save_game_opts())
         r6.addWidget(self.color_combo)
-        r6.addSpacing(20)
-        r6.addWidget(label(tr('Show the crosshair')))
-        self.auto_cross = Switch()
-        self.auto_cross.toggled.connect(self.save_game_opts)
-        r6.addWidget(self.auto_cross)
         r6.addStretch(1)
         l5.addLayout(r6)
         self.v.addWidget(c5)
@@ -373,7 +385,6 @@ class GamesPage(Page):
         gs = self.gs()
         self.lock.set_silent(bool(gs.get('lock')))
         self.auto.set_silent(bool(gs.get('auto')))
-        self.auto_cross.set_silent(bool(gs.get('crosshair')))
         self.color_combo.clear()
         self.color_combo.addItem(tr('None'), '')
         for k in COLOR_PRESETS:
@@ -383,6 +394,12 @@ class GamesPage(Page):
         i = self.color_combo.findData(gs.get('color_profile', ''))
         self.color_combo.setCurrentIndex(max(0, i))
         self.boost_card.setVisible(bool(self.g.get('boost')))
+        if self._nv_ok is None:
+            self._nv_ok = nvidia.available()
+        nv = bool(self.g.get('nvidia_potato')) and self._nv_ok
+        self.nv_card.setVisible(nv)
+        if nv:
+            self.nv_sw.set_silent(nvidia.is_on(self.g))
         if self.g.get('boost'):
             self.refresh_boosts()
         self._loading = False
@@ -499,7 +516,6 @@ class GamesPage(Page):
         gs = self.gs()
         gs['lock'] = self.lock.isChecked()
         gs['auto'] = self.auto.isChecked()
-        gs['crosshair'] = self.auto_cross.isChecked()
         gs['color_profile'] = self.color_combo.currentData() or ''
         cfgmod.save(self.win.s)
 
@@ -534,6 +550,25 @@ class GamesPage(Page):
         else:
             ask(self.win, tr('Not applied'), msgs[-1] if msgs else '')
         self.refresh_boosts()
+
+    def on_nvidia(self, on):
+        if self._loading:
+            return
+        if on and not ask(self.win, tr('Potato textures?'),
+                          tr('Iconic changes the {game} profile of the NVIDIA driver, like NVIDIA Profile Inspector. It does not touch the game, '
+                             'but anti-cheat rules are up to the publisher: use it at your own risk. You can turn it off here or with Restore everything.',
+                             game=self.g['name']), tr('Turn on'), tr('Cancel')):
+            self.nv_sw.set_silent(False)
+            return
+        try:
+            nvidia.apply(self.g) if on else nvidia.restore(self.g)
+        except Exception as e:
+            system.log_error('nvidia')
+            ask(self.win, tr('Not applied'), tr('Iconic could not change the NVIDIA settings. Update the NVIDIA driver and try again.') + chr(10) * 2 + str(e))
+        ok = nvidia.is_on(self.g)
+        self.nv_sw.set_silent(ok)
+        if ok == on:
+            toast(tr('Potato textures on: restart the game') if on else tr('Potato textures off'), 'games')
 
     def locate_exe(self):
         start = os.path.dirname(self.exe()) if self.exe() else os.environ.get('ProgramFiles', 'C:\\')

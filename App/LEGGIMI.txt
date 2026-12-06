@@ -1,4 +1,4 @@
-ICONIC 1.1
+ICONIC 1.2
 
 AVVIO
 - Avvia.bat: la prima volta installa le librerie (PySide6 e psutil), poi apre Iconic.
@@ -13,6 +13,24 @@ AVVIO
   versione alza VERSION in iconic\__init__.py, poi Crea-EXE, Crea-Setup e Pubblica.
   Il file della release deve chiamarsi Iconic-Setup.exe (Pubblica.bat lo fa da solo).
 - La cartella build\ si può cancellare quando vuoi: si ricrea alla prossima build.
+
+NOVITÀ DELLA 1.2
+- Nuova pagina Connessione: dice se sei via cavo o Wi-Fi, fa un test della linea (20 ping
+  al router e a internet: ping, instabilità, pacchetti persi) e spiega dov'è il problema.
+  Prova i DNS (il tuo, Cloudflare, Google, Quad9) e con "Usa ..." mette il più veloce sulla
+  scheda di rete in uso (netsh); "Torna ai DNS di prima" o Ripristina tutto li rimettono
+  (copia in dns_backup.json). Il ping verso i server dei giochi non si può abbassare: la
+  pagina lo dice chiaramente.
+- Due tweak nuovi nella categoria Rete: niente limitazione di rete mentre suona l'audio
+  (NetworkThrottlingIndex) e niente condivisione degli aggiornamenti di Windows (upload).
+- Giochi > Fortnite e Apex Legends: "Texture patata (NVIDIA)". Come NVIDIA Profile Inspector,
+  mette nel profilo del gioco del driver NVIDIA LOD Bias 0x45, Negative LOD bias Clamp e
+  Transparency Supersampling 0x8: colori pieni come plastilina. Vale dal prossimo avvio del
+  gioco; si spegne dallo stesso interruttore o con Ripristina tutto (valori originali in
+  game_backups\nvidia_<gioco>.json). Compare solo con schede NVIDIA.
+- Tolti Mirino, Auto Clicker e Macro (e quindi i tasti rapidi globali): Iconic non legge piu'
+  la tastiera in background. Le loro impostazioni vengono cancellate da settings.json alla
+  prima apertura; le pagine iniziali che puntavano li' tornano alla Home.
 
 NOVITÀ DELLA 1.1
 - Colore: con più monitor si sceglie "Tutti gli schermi" o un solo schermo. Su un solo
@@ -56,10 +74,10 @@ COM'È FATTO IL CODICE
 main.py              avvio (chiede i permessi di amministratore)
 assets\              logo, elenco dei tweak (tweaks.json) e dei giochi (games.json)
 iconic\core\         la logica, senza interfaccia: impostazioni, tweak, giochi,
-                     input/macro, pulizia disco, filtro colore, mirino
+                     pulizia disco, filtro colore, driver NVIDIA, rete (net.py)
 iconic\ui\           l'interfaccia: finestra, temi, widget comuni
-iconic\ui\pages\     una pagina = un file (home, tweaks, games, crosshair, color,
-                     cleaner, clicker, macros, settings)
+iconic\ui\pages\     una pagina = un file (home, tweaks, games, connection, color,
+                     cleaner, settings)
 iconic\core\update.py    aggiornamenti da GitHub
 iconic\core\autostart.py avvio con Windows (Utilità di pianificazione)
 iconic\lang\         traduzioni: un file per lingua (it.py, es.py, fr.py, de.py)

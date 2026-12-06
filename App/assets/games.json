@@ -4,7 +4,7 @@
   {
    "id": "fortnite", "name": "Fortnite", "process": ["FortniteClient-Win64-Shipping.exe"],
    "config": ["%LOCALAPPDATA%\\FortniteGame\\Saved\\Config\\WindowsClient\\GameUserSettings.ini"],
-   "format": "ini", "boost": true,
+   "format": "ini", "boost": true, "nvidia_potato": true,
    "note": "Fortnite rewrites this file when it closes: apply with the game closed. Lock the file to stop the game from changing it back.",
    "controls": [
     {"id": "rhi", "label": "Rendering mode", "options": ["Performance", "DirectX 11", "DirectX 12"],
@@ -64,7 +64,7 @@
   {
    "id": "apex", "name": "Apex Legends", "process": ["r5apex.exe", "r5apex_dx12.exe"],
    "config": ["%USERPROFILE%\\Saved Games\\Respawn\\Apex\\local\\videoconfig.txt"],
-   "format": "kv", "boost": true,
+   "format": "kv", "boost": true, "nvidia_potato": true,
    "note": "Close Apex first. To cap FPS use +fps_max in the launch options.",
    "controls": [
     {"id": "aa", "label": "Anti-aliasing", "options": ["Off", "TSAA"], "keys": {"setting.mat_antialias_mode": ["0", "12"]}},

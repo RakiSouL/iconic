@@ -8,7 +8,7 @@ from . import system as sysx
 from .system import DATA_DIR, run, write_log, reg_get, reg_set, reg_del_value, key_exists, reg_type
 
 BACKUP_FILE = os.path.join(DATA_DIR, 'backup.json')
-CATEGORIES = ['System', 'Privacy', 'Gaming', 'Interface', 'Advanced', 'Maintenance']
+CATEGORIES = ['System', 'Privacy', 'Gaming', 'Network', 'Interface', 'Advanced', 'Maintenance']
 
 
 @dataclass
