@@ -8,17 +8,19 @@ SETTINGS_FILE = os.path.join(DATA_DIR, 'settings.json')
 APPEARANCE = {'theme': 'dark', 'accent': 'theme', 'gradient': 'theme', 'bg_style': 'flat', 'font': 'segoe', 'font_size': 'm',
               'corners': 'soft', 'density': 'normal', 'nav_icons': True, 'nav_compact': False, 'opacity': 100, 'fade': False,
               'anim': True, 'show_help': True, 'shadow': True}
-GENERAL = {'lang': 'en', 'start_page': 'home', 'remember_window': True, 'toasts': True, 'low_priority': True, 'tray': True}
+GENERAL = {'lang': 'en', 'start_page': 'home', 'remember_window': True, 'toasts': True, 'low_priority': True, 'tray': True,
+           'autostart': True, 'update_check': True}
 CLICKER = {'cps': 10.0, 'button': 'left', 'double': False, 'random': 0, 'where': 'cursor', 'x': 0, 'y': 0, 'stop': 'never',
            'stop_clicks': 100, 'stop_secs': 10, 'stop_move': False, 'hotkey': 'F6', 'trigger': 'toggle'}
 DEFAULTS = dict(APPEARANCE, **GENERAL)
 DEFAULTS.update({
-    'color_on': False, 'color': {'sat': 100, 'bri': 0, 'con': 100, 'temp': 0}, 'color_profiles': {},
+    'color_on': False, 'color': {'sat': 100, 'bri': 0, 'con': 100, 'temp': 0}, 'color_profiles': {}, 'color_monitor': 'all',
     'crosshair_on': False, 'crosshair_hotkey': 'F8', 'crosshair': CROSS_DEFAULT, 'crosshair_profiles': {},
     'games': {}, 'clicker': CLICKER, 'macros': [], 'macro_sel': 0,
 })
 # never exported to a backup file
-PRIVATE = ('win_geom', 'win_max', 'last_page', 'license', 'license_expect', 'billing_url', 'settings_version')
+PRIVATE = ('win_geom', 'win_max', 'last_page', 'license', 'license_expect', 'billing_url', 'settings_version',
+           'color_monitor', 'update_skip', 'update_last')
 
 
 def merge(base, over):

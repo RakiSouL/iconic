@@ -384,6 +384,9 @@ class SettingsPage(Page):
         setting_row(l, tr('Keep running when I close the window'),
                     tr('Color filter, crosshair, hotkeys and game profiles keep working from the icon near the clock.'),
                     self._switch('tray'))
+        setting_row(l, tr('Start with Windows'),
+                    tr('Opens Iconic in the background when you turn on the PC, so filter, crosshair and hotkeys are ready.'),
+                    self._switch('autostart', self.on_autostart))
         lay.addWidget(c)
 
         c, l = self.card()
@@ -417,6 +420,11 @@ class SettingsPage(Page):
         if ask(self.win, title, text, yes, no):
             self.win.restart()
 
+    def on_autostart(self, on):
+        from ...core import autostart
+        if autostart.command() is not None and not autostart.sync(on):
+            ask(self.win, tr('Not changed'), tr('Windows did not accept the change. Try again, or open Iconic as administrator.'))
+
     def on_start(self, _):
         self.s['start_page'] = self.start_combo.currentData()
         cfgmod.save(self.s)
@@ -447,7 +455,16 @@ class SettingsPage(Page):
         b.clicked.connect(self.win.restore_everything)
         setting_row(l, tr('Put Windows and the games back as they were'), tr('Undoes the tweaks and game settings applied by Iconic.'), b)
         lay.addWidget(c)
-        lay.addWidget(label('Iconic %s' % VERSION, 'muted'))
+
+        c, l = self.card()
+        l.addWidget(label(tr('Updates'), 'h2'))
+        setting_row(l, tr('Look for updates'),
+                    tr('Once a day Iconic asks GitHub if there is a new version and asks you before installing it. Nothing about you is sent.'),
+                    self._switch('update_check'), True)
+        b = QPushButton(tr('Check now'))
+        b.clicked.connect(lambda: self.win.updater.check(True) if getattr(self.win, 'updater', None) else None)
+        setting_row(l, tr('Version {v}', v=VERSION), '', b)
+        lay.addWidget(c)
         lay.addStretch(1)
         return w
 

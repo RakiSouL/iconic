@@ -1,9 +1,9 @@
-# Color: vibrance, contrast, brightness and temperature of the whole screen.
+# Color: vibrance, contrast, brightness and temperature of all screens or of one screen.
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtWidgets import QPushButton, QHBoxLayout, QVBoxLayout, QComboBox, QLineEdit
+from PySide6.QtWidgets import QApplication, QPushButton, QHBoxLayout, QVBoxLayout, QComboBox, QLineEdit
 from ...lang import tr
 from ...core import settings as cfg
-from ...core.color import PRESETS, PRESET_NAMES
+from ...core.color import PRESETS, PRESET_NAMES, monitors, monitor_device
 from ..widgets import Page, label, help_label, Switch, Segmented, SliderRow, ask
 
 
@@ -20,6 +20,15 @@ class ColorPage(Page):
         self.sw.toggled.connect(self.on_switch)
         r.addWidget(self.sw)
         l.addLayout(r)
+        self.mon_row = QHBoxLayout()
+        self.mon_label = label(tr('Screen'))
+        self.mon = QComboBox()
+        self.mon.activated.connect(self.on_monitor)
+        self.mon_row.addWidget(self.mon_label)
+        self.mon_row.addWidget(self.mon, 1)
+        l.addLayout(self.mon_row)
+        self.mon_note = help_label(tr('On a single screen Windows allows brightness, contrast and temperature only: vibrance needs All screens.'))
+        l.addWidget(self.mon_note)
         self.v.addWidget(c)
         self.preset = Segmented([(tr(PRESET_NAMES[k]), k) for k in PRESETS], None, allow_none=True)
         self.preset.changed.connect(self.on_preset)
@@ -40,7 +49,12 @@ class ColorPage(Page):
         self.name.setPlaceholderText(tr('Profile name'))
         save = QPushButton(tr('Save'))
         save.clicked.connect(self.save_profile)
+        self.delete = QPushButton(tr('Delete'))
+        self.delete.setObjectName('danger')
+        self.delete.setToolTip(tr('Delete the selected profile'))
+        self.delete.clicked.connect(self.delete_profile)
         row.addWidget(self.combo, 1)
+        row.addWidget(self.delete)
         row.addWidget(self.name, 1)
         row.addWidget(save)
         l3.addLayout(row)
@@ -60,6 +74,31 @@ class ColorPage(Page):
         self.combo.addItem(tr('Choose a profile...'))
         for n in self.win.s['color_profiles']:
             self.combo.addItem(n)
+        self.delete.setEnabled(False)
+        self.load_monitors()
+
+    def load_monitors(self):
+        names = {}
+        for sc in QApplication.screens():
+            try:
+                names[monitor_device(sc.nativeInterface().handle())] = (sc.manufacturer().split(' ')[0] + ' ' + sc.model()).strip()
+            except Exception:
+                pass
+        mons = monitors()
+        cur = self.win.s.get('color_monitor', 'all')
+        self.mon.clear()
+        self.mon.addItem(tr('All screens'), 'all')
+        for i, (dev, w, h, primary) in enumerate(mons):
+            text = '%d. %s  %dx%d' % (i + 1, names.get(dev) or tr('Screen {n}', n=i + 1), w, h)
+            self.mon.addItem(text + ('  ' + tr('(main)') if primary else ''), dev)
+        i = self.mon.findData(cur)
+        self.mon.setCurrentIndex(max(0, i))
+        many = len(mons) > 1 or i > 0
+        self.mon_label.setVisible(many)
+        self.mon.setVisible(many)
+        self.single = self.mon.currentData() != 'all'
+        self.mon_note.setVisible(self.single)
+        self.rows['sat'].setEnabled(not self.single)
 
     def on_show(self):
         self.load()
@@ -76,6 +115,11 @@ class ColorPage(Page):
             self.rows[k].set_silent(v)
         self.commit()
 
+    def on_monitor(self, _):
+        self.win.s['color_monitor'] = self.mon.currentData() or 'all'
+        self.load_monitors()
+        self.commit()
+
     def on_switch(self, on):
         self.win.s['color_on'] = on
         self.commit()
@@ -89,7 +133,8 @@ class ColorPage(Page):
         cfg.save(self.win.s)
 
     def on_profile(self, _):
-        vals = self.win.s['color_profiles'].get(self.combo.currentText())
+        vals = self.win.s['color_profiles'].get(self.combo.currentText()) if self.combo.currentIndex() > 0 else None
+        self.delete.setEnabled(bool(vals))
         if vals:
             for k, v in vals.items():
                 self.rows[k].set_silent(v)
@@ -102,3 +147,17 @@ class ColorPage(Page):
             cfg.save(self.win.s)
             self.name.clear()
             self.load()
+
+    def delete_profile(self):
+        n = self.combo.currentText()
+        if self.combo.currentIndex() <= 0 or n not in self.win.s['color_profiles']:
+            return
+        if not ask(self.win, tr('Delete profile?'), tr('"{name}" will be removed. Games that use it go back to no color profile.', name=n),
+                   tr('Delete'), tr('Cancel')):
+            return
+        del self.win.s['color_profiles'][n]
+        for gs in self.win.s['games'].values():
+            if isinstance(gs, dict) and gs.get('color_profile') == n:
+                gs['color_profile'] = ''
+        cfg.save(self.win.s)
+        self.load()

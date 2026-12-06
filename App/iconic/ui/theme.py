@@ -266,6 +266,7 @@ QPushButton#bigstart { min-height: @big_h@px; padding: 0 26px; font-size: @fs_h2
 QPushButton#bigstart[running="true"] { background: @red@; color: #FFFFFF; }
 QPushButton#danger { color: @red@; }
 QPushButton#danger:hover { border: 1px solid @red@; }
+QPushButton#danger:disabled { color: @muted@; border: 1px solid @border@; }
 QPushButton#seg { background: transparent; border: 1px solid transparent; border-radius: @r_seg@px; padding: 0 12px; min-height: @seg_h@px; color: @muted@; }
 QPushButton#seg:hover { color: @text@; background: @hover@; border: 1px solid transparent; }
 QPushButton#seg:checked { background: @accent_soft@; color: @text@; border: 1px solid @accent@; }
@@ -295,6 +296,8 @@ QCheckBox { spacing: 8px; }
 QSlider::groove:horizontal { height: 4px; background: @border@; border-radius: 2px; }
 QSlider::sub-page:horizontal { background: @bar_bg@; border-radius: 2px; }
 QSlider::handle:horizontal { background: @knob@; border: 2px solid @handle_border@; width: 14px; height: 14px; margin: -8px 0; border-radius: 9px; }
+QSlider::sub-page:horizontal:disabled { background: @border@; }
+QSlider::handle:horizontal:disabled { background: @border@; border: 2px solid @border@; }
 QProgressBar { background: @btn@; border: none; border-radius: 4px; min-height: 8px; max-height: 8px; text-align: center; color: transparent; }
 QProgressBar::chunk { background: @bar_bg@; border-radius: 4px; }
 QScrollArea { border: none; background: transparent; }

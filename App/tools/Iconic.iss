@@ -52,3 +52,18 @@ Name: "{autodesktop}\Iconic"; Filename: "{app}\{#AppExe}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent runascurrentuser
+; automatic update from inside Iconic (silent install with /RELAUNCH): open it again
+Filename: "{app}\{#AppExe}"; Flags: nowait runascurrentuser; Check: Relaunch
+
+[UninstallRun]
+; close Iconic if it runs near the clock: --quit closes it properly (screen colors back), taskkill if it does not answer
+Filename: "{app}\{#AppExe}"; Parameters: "--quit"; Flags: runhidden waituntilterminated; RunOnceId: "QuitIconic"
+Filename: "taskkill.exe"; Parameters: "/F /IM {#AppExe}"; Flags: runhidden; RunOnceId: "KillIconic"
+; "Start with Windows" tasks created by Iconic
+Filename: "powershell.exe"; Parameters: "-NoProfile -Command ""Get-ScheduledTask -TaskPath '\Iconic\' -ErrorAction SilentlyContinue | Unregister-ScheduledTask -Confirm:$false"""; Flags: runhidden; RunOnceId: "RemoveTasks"
+
+[Code]
+function Relaunch: Boolean;
+begin
+  Result := Pos('/RELAUNCH', Uppercase(GetCmdTail)) > 0;
+end;

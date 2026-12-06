@@ -19,16 +19,17 @@ game graphics optimizer with Potato mode, Windows tweaks, crosshair overlay, col
 - **Windows boosts per game** – high CPU priority, the powerful graphics card on laptops, fullscreen optimizations off, plus a color profile and the crosshair that turn on while the game runs.
 - **Windows tweaks** – privacy, gaming and interface tweaks with a restore point and one-click undo.
 - **Crosshair overlay** – shapes, colors, presets and shareable codes; transparent window, no game files touched.
-- **Color filter** – vibrance, contrast, brightness and temperature on any GPU.
+- **Color filter** – vibrance, contrast, brightness and temperature on any GPU, on all screens or on a single monitor; saved profiles.
 - **Cleaner** – cache and temporary files, plus a disk analysis of what fills your drive.
 - **Auto clicker** – up to 100 clicks per second, toggle or hold hotkey, fixed point or cursor, stop after N clicks or a time.
 - **Macros** – record keys and clicks or build them step by step, repeat, speed up, start with a hotkey. Esc always stops everything.
 - **Your look** – rounded frameless window, 15 themes plus Automatic, accent colors, fonts, density and more.
+- **Starts with Windows** in the background (icon near the clock) and **updates itself** after asking you.
 - **5 languages** – English, Italiano, Español, Français, Deutsch.
 
 ## Safety
 
-Iconic saves the original values before every change and can put everything back (*Settings → Data → Restore everything*). It has no account, **never connects to the internet** and keeps its data in `%APPDATA%\Iconic`.
+Iconic saves the original values before every change and can put everything back (*Settings → Data → Restore everything*). It has no account, collects no data and keeps its data in `%APPDATA%\Iconic`. Its only connection is the update check: once a day it asks GitHub for the latest release and, if you accept, downloads the installer and verifies its SHA-256 before running it (*Settings → Data → Look for updates* turns it off).
 
 Windows SmartScreen may warn about the installer because it is not code-signed yet: choose *More info → Run anyway*. Iconic asks for administrator rights because tweaks and game boosts change system settings.
 

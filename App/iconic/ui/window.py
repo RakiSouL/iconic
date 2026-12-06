@@ -1,14 +1,14 @@
 # Main window: frameless with rounded corners and a soft shadow, own minimize/maximize/close buttons,
 # drag from the empty top area or the side menu, resize from the edges. Also: side menu, tray icon,
 # global hotkeys, game watcher, color filter and crosshair overlay.
-import os, sys, ctypes
+import os, sys, ctypes, threading
 from PySide6.QtCore import Qt, QTimer, QSize, QByteArray, QRectF, QPoint, QVariantAnimation, QEasingCurve, QPropertyAnimation, QProcess
 from PySide6.QtGui import QColor, QPainter, QPen, QIcon, QPixmap, QAction, QGuiApplication, QCursor
 from PySide6.QtWidgets import (QApplication, QWidget, QFrame, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QStackedWidget,
                                QButtonGroup, QSystemTrayIcon, QMenu, QGraphicsOpacityEffect)
 from .. import asset, VERSION
 from ..lang import tr
-from ..core import settings as cfg, tweaks, games, system
+from ..core import settings as cfg, tweaks, games, system, autostart
 from ..core.color import ColorEngine, PRESETS as COLOR_PRESETS
 from ..core import inputs
 from . import theme
@@ -494,7 +494,7 @@ class MainWindow(QWidget):
     def apply_color(self):
         c = self.s['color']
         if self.s['color_on']:
-            return self.color.apply(c['sat'], c['bri'], c['con'], c['temp'])
+            return self.color.apply(c['sat'], c['bri'], c['con'], c['temp'], self.s.get('color_monitor', 'all'))
         self.color.reset()
         return True
 
@@ -533,7 +533,7 @@ class MainWindow(QWidget):
                 self.auto_active[g['id']] = True
                 vals = self.profile_values(gs.get('color_profile', '')) if gs.get('color_profile') else None
                 if vals:
-                    self.color.apply(vals['sat'], vals['bri'], vals['con'], vals['temp'])
+                    self.color.apply(vals['sat'], vals['bri'], vals['con'], vals['temp'], self.s.get('color_monitor', 'all'))
                 if gs.get('crosshair'):
                     self.overlay.update_cfg(self.s['crosshair'])
                     self.overlay.show()
@@ -571,12 +571,31 @@ class MainWindow(QWidget):
         self.showNormal()
         self.raise_()
         self.activateWindow()
+        if getattr(self, 'updater', None) is not None and self.updater.pending:
+            QTimer.singleShot(400, self.updater.offer)
+
+    def after_start(self):
+        """Things that can wait until the window is up: start with Windows and the update check."""
+        from .updater import Updater
+        self.updater = Updater(self)
+        if self.tray is not None:
+            self.tray.messageClicked.connect(self.bring_up)
+        if '--no-admin' not in sys.argv:
+            on = bool(self.s.get('autostart', True))
+            threading.Thread(target=lambda: autostart.sync(on), daemon=True).start()
+        QTimer.singleShot(8000, self.updater.check_auto)
+
+    def _close_server(self):
+        if getattr(self, 'server', None) is not None:
+            self.server.close()
+            self.server = None
 
     def quit_app(self):
         self.quitting = True
         self.close()
 
     def restart(self):
+        self._close_server()
         try:
             if getattr(sys, 'frozen', False):
                 QProcess.startDetached(sys.executable, [])
@@ -617,6 +636,7 @@ class MainWindow(QWidget):
                 self.pages[key].stop_all()
             except Exception:
                 pass
+        self._close_server()
         self.color.shutdown()
         self.overlay.close()
         if self.tray:

@@ -1,17 +1,33 @@
-ICONIC 1.0
+ICONIC 1.1
 
 AVVIO
 - Avvia.bat: la prima volta installa le librerie (PySide6 e psutil), poi apre Iconic.
   Iconic chiede i permessi di amministratore perché i tweak e i boost dei giochi cambiano Windows.
 - Debug.bat: come Avvia, ma gli errori restano visibili nella finestra nera.
-- Crea-EXE.bat: crea build\dist\Iconic\Iconic.exe e Versioni\Iconic-1.0-Windows.zip.
-- Crea-Setup.bat: crea Versioni\Iconic-1.0-Setup.exe (installa Inno Setup se manca).
+- Crea-EXE.bat: crea build\dist\Iconic\Iconic.exe e Versioni\Iconic-VERSIONE-Windows.zip.
+- Crea-Setup.bat: crea Versioni\Iconic-VERSIONE-Setup.exe (installa Inno Setup se manca).
   L'installer sostituisce la 0.5 se è installata.
 - Pubblica.bat: carica il codice su GitHub e crea la release con installer e zip
   (serve aver fatto una volta  gh auth login).
+  Dalla 1.1 Iconic si aggiorna da solo leggendo l'ultima release di GitHub: per una nuova
+  versione alza VERSION in iconic\__init__.py, poi Crea-EXE, Crea-Setup e Pubblica.
+  Il file della release deve chiamarsi Iconic-Setup.exe (Pubblica.bat lo fa da solo).
 - La cartella build\ si può cancellare quando vuoi: si ricrea alla prossima build.
 
-NOVITÀ RISPETTO ALLA 0.5
+NOVITÀ DELLA 1.1
+- Colore: con più monitor si sceglie "Tutti gli schermi" o un solo schermo. Su un solo
+  schermo funzionano luminosità, contrasto e temperatura (la vividezza no, è un limite
+  di Windows). I profili salvati si possono eliminare.
+- Avvia con Windows (attivo di base): Iconic si apre in background vicino all'orologio
+  quando accendi il PC, senza la richiesta di amministratore. Si toglie da
+  Impostazioni > Generale.
+- Aggiornamenti automatici: una volta al giorno Iconic chiede a GitHub se c'è una nuova
+  versione e chiede se installarla (Installa / Più tardi / Salta questa versione).
+  Scarica l'installer, controlla l'impronta SHA-256 e si riapre da solo.
+  Si spegne da Impostazioni > Dati.
+- Se Iconic è già aperto, riaprirlo mostra la finestra invece di aprirne un secondo.
+
+NOVITÀ DELLA 1.0 RISPETTO ALLA 0.5
 - Lingue: inglese di base, più italiano, spagnolo, francese e tedesco.
   Si cambia in Impostazioni > Generale > Lingua (Iconic si riavvia).
 - Finestra arrotondata senza la barra di Windows in alto: si sposta trascinando la parte
@@ -44,6 +60,8 @@ iconic\core\         la logica, senza interfaccia: impostazioni, tweak, giochi,
 iconic\ui\           l'interfaccia: finestra, temi, widget comuni
 iconic\ui\pages\     una pagina = un file (home, tweaks, games, crosshair, color,
                      cleaner, clicker, macros, settings)
+iconic\core\update.py    aggiornamenti da GitHub
+iconic\core\autostart.py avvio con Windows (Utilità di pianificazione)
 iconic\lang\         traduzioni: un file per lingua (it.py, es.py, fr.py, de.py)
 tools\strings.py     controlla le traduzioni: py tools\strings.py
 tools\Iconic.iss     script dell'installer (usato da Crea-Setup.bat)
