@@ -1,8 +1,9 @@
-ICONIC 1.2
+ICONIC 1.3
 
 AVVIO
 - Avvia.bat: la prima volta installa le librerie (PySide6 e psutil), poi apre Iconic.
-  Iconic chiede i permessi di amministratore perché i tweak e i boost dei giochi cambiano Windows.
+  Iconic chiede i permessi di amministratore perché tweak, priorità dei programmi e piano
+  energetico sono impostazioni di sistema.
 - Debug.bat: come Avvia, ma gli errori restano visibili nella finestra nera.
 - Crea-EXE.bat: crea build\dist\Iconic\Iconic.exe e Versioni\Iconic-VERSIONE-Windows.zip.
 - Crea-Setup.bat: crea Versioni\Iconic-VERSIONE-Setup.exe (installa Inno Setup se manca).
@@ -13,6 +14,30 @@ AVVIO
   versione alza VERSION in iconic\__init__.py, poi Crea-EXE, Crea-Setup e Pubblica.
   Il file della release deve chiamarsi Iconic-Setup.exe (Pubblica.bat lo fa da solo).
 - La cartella build\ si può cancellare quando vuoi: si ricrea alla prossima build.
+
+NOVITÀ DELLA 1.3
+- La pagina Giochi non c'è più: al suo posto c'è Boost (preso da Velox, ridotto a una pagina).
+  Gira in background mentre Iconic è aperto (anche solo vicino all'orologio) e ogni 1,5 s
+  guarda i processi con una sola chiamata a Windows (NtQuerySystemInformation, ~2 ms).
+  Un programma è un gioco se sta nelle cartelle di Steam, Epic, GOG, Ubisoft, Xbox, Riot o EA
+  e apre una finestra, oppure se l'hai aggiunto tu ("Aggiungi un gioco").
+  Quando parte un gioco: priorità Alta (o Sopra il normale, o non cambiare), browser,
+  launcher, OneDrive, Dropbox e Spotify Sotto il normale (la finestra in primo piano no),
+  piano Prestazioni elevate (o Iconic Ultimate Performance se c'è), PC e schermo accesi,
+  a scelta OBS/Streamlabs/Medal Sopra il normale e un profilo colore.
+  Quando il gioco si chiude rimette tutto com'era; il piano energetico solo se è ancora
+  quello messo da Iconic. Lo stato sta in boost_state.json: se Iconic o il PC si
+  fermano durante un gioco, al riavvio rimette a posto le priorità e il piano.
+  Bilanciamento: con il processore occupato (oltre 30%), un programma in background che
+  ne usa più del 15% per 3 s va Sotto il normale finché non scende sotto il 5%.
+  Se l'anti-cheat rifiuta il cambio di priorità, il gioco resta com'è e il resto vale.
+- Le impostazioni dei giochi della 1.2 (preset, blocco file, texture NVIDIA) non si
+  cambiano più, ma Ripristina tutto rimette ancora i file originali salvati: per questo
+  restano core\games.py, core\nvidia.py e assets\games.json. Il profilo colore "auto"
+  della vecchia pagina Giochi passa a Boost; la pagina iniziale Giochi diventa Boost.
+- Nuovo logo (una "i" in corsa su sfondo arancio-rosso) e il tema predefinito (Scuro,
+  e Chiaro con Automatico) usa i suoi colori.
+- Sito riscritto con testi semplici, senza slogan.
 
 NOVITÀ DELLA 1.2
 - Nuova pagina Connessione: dice se sei via cavo o Wi-Fi, fa un test della linea (20 ping
@@ -72,11 +97,11 @@ NOVITÀ DELLA 1.0 RISPETTO ALLA 0.5
 
 COM'È FATTO IL CODICE
 main.py              avvio (chiede i permessi di amministratore)
-assets\              logo, elenco dei tweak (tweaks.json) e dei giochi (games.json)
-iconic\core\         la logica, senza interfaccia: impostazioni, tweak, giochi,
-                     pulizia disco, filtro colore, driver NVIDIA, rete (net.py)
+assets\              logo, elenco dei tweak (tweaks.json), games.json (solo per Ripristina tutto)
+iconic\core\         la logica, senza interfaccia: impostazioni, Boost (boost.py), tweak,
+                     pulizia disco, filtro colore, rete (net.py)
 iconic\ui\           l'interfaccia: finestra, temi, widget comuni
-iconic\ui\pages\     una pagina = un file (home, tweaks, games, connection, color,
+iconic\ui\pages\     una pagina = un file (home, boost, tweaks, connection, color,
                      cleaner, settings)
 iconic\core\update.py    aggiornamenti da GitHub
 iconic\core\autostart.py avvio con Windows (Utilità di pianificazione)

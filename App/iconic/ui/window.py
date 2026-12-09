@@ -1,28 +1,88 @@
 # Main window: frameless with rounded corners and a soft shadow, own minimize/maximize/close buttons,
 # drag from the empty top area or the side menu, resize from the edges. Also: side menu, tray icon,
-# game watcher and color filter.
+# the boost thread (core/boost.py) and the color filter.
 import os, sys, ctypes, threading
-from PySide6.QtCore import Qt, QTimer, QSize, QByteArray, QRectF, QPoint, QVariantAnimation, QEasingCurve, QPropertyAnimation, QProcess
+from PySide6.QtCore import (Qt, QTimer, QSize, QByteArray, QRectF, QPoint, QVariantAnimation, QEasingCurve, QPropertyAnimation, QProcess,
+                            QThread, Signal)
 from PySide6.QtGui import QColor, QPainter, QPen, QIcon, QPixmap, QAction, QGuiApplication, QCursor
 from PySide6.QtWidgets import (QApplication, QWidget, QFrame, QLabel, QPushButton, QVBoxLayout, QHBoxLayout, QStackedWidget,
                                QButtonGroup, QSystemTrayIcon, QMenu, QGraphicsOpacityEffect)
 from .. import asset, VERSION
 from ..lang import tr
-from ..core import settings as cfg, tweaks, games, system, autostart, nvidia, net
+from ..core import settings as cfg, tweaks, games, system, autostart, nvidia, net, boost
 from ..core.color import ColorEngine, PRESETS as COLOR_PRESETS
 from . import theme
 from .theme import P
 from .widgets import label, ask, run_batch, summarize, toast, _toast
 from .pages.home import HomePage
 from .pages.tweaks import TweaksPage
-from .pages.games import GamesPage
+from .pages.boost import BoostPage
 from .pages.color import ColorPage
 from .pages.connection import ConnectionPage
 from .pages.cleaner import CleanerPage
 from .pages.settings import SettingsPage
 
-PAGES = [('home', 'Home', HomePage), ('tweak', 'Tweaks', TweaksPage), ('games', 'Games', GamesPage),
+PAGES = [('home', 'Home', HomePage), ('boost', 'Boost', BoostPage), ('tweak', 'Tweaks', TweaksPage),
          ('net', 'Connection', ConnectionPage), ('color', 'Color', ColorPage), ('disk', 'Cleaner', CleanerPage)]
+
+
+class BoostThread(QThread):
+    """Runs the boost engine: one round every 1.5 s, the game library scan, and giving everything back at the end."""
+    status = Signal(object)
+    library = Signal(object)
+
+    def __init__(self, conf):
+        super().__init__()
+        self.engine = boost.Booster(conf)
+        self._lock = threading.Lock()
+        self._wake = threading.Event()
+        self._conf, self._scan, self._release, self._stop = None, True, False, False
+
+    def configure(self, conf):
+        with self._lock:
+            self._conf = dict(conf)
+        self._wake.set()
+
+    def rescan(self):
+        self._scan = True
+        self._wake.set()
+
+    def release(self):
+        self._release = True
+        self._wake.set()
+
+    def stop(self):
+        self._stop = True
+        self._wake.set()
+
+    def run(self):
+        e = self.engine
+        try:
+            e.recover()
+        except Exception:
+            system.log_error('boost recover')
+        while not self._stop:
+            try:
+                with self._lock:
+                    conf, self._conf = self._conf, None
+                if conf is not None:
+                    e.set_config(conf)
+                if self._scan:
+                    self._scan = False
+                    e.set_library(boost.scan_library())
+                    self.library.emit(list(e.library))
+                if self._release:
+                    self._release = False
+                    e.release()
+                self.status.emit(e.tick())
+            except Exception:
+                system.log_error('boost')
+            self._wake.wait(1.5)
+            self._wake.clear()
+        try:
+            e.release()
+        except Exception:
+            system.log_error('boost release')
 
 
 class SideBar(QFrame):
@@ -84,10 +144,9 @@ class MainWindow(QWidget):
         self.setWindowTitle('Iconic')
         self.setWindowIcon(QIcon(asset('logo.png')))
         self.tweaks = tweaks.load_catalog()
-        self.games = games.load_games()
+        self.games = games.load_games()      # only for Restore everything: game files changed by Iconic 1.x
         self.color = ColorEngine()
-        self.auto_active = {}
-        self.hk_state = {}
+        self.boost_status, self.boost_library, self._playing = None, [], False
         self.quitting = self.ready = self._max = False
         self._normal_geom = None
         self._styled = False
@@ -157,9 +216,10 @@ class MainWindow(QWidget):
             self.tray.show()
             self._menu = menu
 
-        self.t_watch = QTimer(self)
-        self.t_watch.timeout.connect(self.watch_games)
-        self.t_watch.start(2000)
+        self.boost = BoostThread(s['boost'])
+        self.boost.status.connect(self._boost_status)
+        self.boost.library.connect(self._boost_library)
+        self.boost.start()
         self.t_auto = QTimer(self)
         self.t_auto.timeout.connect(self._auto_theme)
         self.t_auto.start(3000)
@@ -434,41 +494,50 @@ class MainWindow(QWidget):
         self.color.reset()
         return True
 
-    # ------------------------------------------------------------ games started / closed
+    # ------------------------------------------------------------ boost
+    def boost_config(self):
+        self.boost.configure(self.s['boost'])
+
+    def boost_rescan(self):
+        self.boost.rescan()
+
     def profile_values(self, name):
         return COLOR_PRESETS.get(name) or self.s['color_profiles'].get(name)
 
-    def watch_games(self):
-        changed = False
-        for g in self.games:
-            gs = self.s['games'].get(g['id'], {})
-            running = games.running(g)
-            if running and g.get('boost'):
-                exe = games.exe_path(g)
-                if exe and gs.get('exe') != exe:
-                    self.s['games'].setdefault(g['id'], {})['exe'] = exe
-                    changed = True
-            if not gs.get('auto'):
-                continue
-            active = g['id'] in self.auto_active
-            if running and not active:
-                self.auto_active[g['id']] = True
-                vals = self.profile_values(gs.get('color_profile', '')) if gs.get('color_profile') else None
+    def _boost_library(self, games):
+        self.boost_library = games
+        p = self.pages.get('boost')
+        if p is not None:
+            p._lib_key = None
+            p.update_status(self.boost_status)
+
+    def _boost_status(self, st):
+        self.boost_status = st
+        playing = bool(st['games']) and st['on']
+        if playing != self._playing:
+            self._playing = playing
+            prof = self.s['boost'].get('color_profile')
+            vals = self.profile_values(prof) if prof else None
+            if playing:
                 if vals:
                     self.color.apply(vals['sat'], vals['bri'], vals['con'], vals['temp'], self.s.get('color_monitor', 'all'))
-                toast(tr('{game} profile on', game=g['name']), 'games')
-            elif active and not running:
-                del self.auto_active[g['id']]
+                toast(tr('{game}: Boost on', game=st['games'][0]['name']), 'boost')
+            elif vals:
                 self.apply_color()
-        if changed:
-            cfg.save(self.s)
+        for key in ('boost', 'home'):
+            p = self.pages.get(key)
+            if p is not None and p.isVisible():
+                p.update_status(st)
 
     # ------------------------------------------------------------ restore everything
     def restore_everything(self):
         if not ask(self, tr('Restore everything?'),
-                   tr('Puts Windows, the game files and the NVIDIA settings back to the original values saved by Iconic, and turns off the color filter.'),
-                   tr('Restore'), tr('Cancel')):
+                   tr('Puts Windows, the DNS and the game files back to the values saved by Iconic, and turns off Boost and the '
+                      'color filter.'), tr('Restore'), tr('Cancel')):
             return
+        self.s['boost']['on'] = False
+        self.boost_config()
+        self.boost.release()
 
         def job(log):
             a, b = tweaks.restore_all(self.tweaks, log)
@@ -495,7 +564,7 @@ class MainWindow(QWidget):
         self.color.reset()
         for p in self.pages.values():
             p.on_show()
-        summarize(self, results, tr('Everything restored'), tr('Windows and the games are back as they were.'))
+        summarize(self, results, tr('Everything restored'), tr('Windows is back as it was.'))
 
     # ------------------------------------------------------------ window
     def bring_up(self):
@@ -563,6 +632,8 @@ class MainWindow(QWidget):
                 toast(tr('Iconic keeps running near the clock'), 'info')
             return
         self._close_server()
+        self.boost.stop()
+        self.boost.wait(4000)
         self.color.shutdown()
         if self.tray:
             self.tray.hide()

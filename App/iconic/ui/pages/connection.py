@@ -259,7 +259,7 @@ class ConnectionPage(Page):
             return
         try:
             net.set_dns(self.conn, servers)
-            toast(tr('DNS changed'), 'games')
+            toast(tr('DNS changed'), 'check')
         except Exception as e:
             system.log_error('dns')
             ask(self.win, tr('Not applied'), str(e))
@@ -270,7 +270,7 @@ class ConnectionPage(Page):
     def dns_back(self):
         try:
             net.restore_dns()
-            toast(tr('DNS back as before'), 'games')
+            toast(tr('DNS back as before'), 'check')
         except Exception as e:
             system.log_error('dns restore')
             ask(self.win, tr('Not applied'), str(e))
@@ -285,5 +285,5 @@ class ConnectionPage(Page):
         if not ok:
             ask(self.win, tr('Not applied'), msgs[-1] if msgs else '')
         elif t.reboot:
-            toast(tr('Done: restart the PC to finish'), 'games')
+            toast(tr('Done: restart the PC to finish'), 'check')
         self.on_show()

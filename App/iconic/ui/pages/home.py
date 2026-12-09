@@ -4,7 +4,7 @@ from PySide6.QtCore import Qt, QTimer, QRectF, QPointF, QVariantAnimation, QEasi
 from PySide6.QtGui import QColor, QPainter, QPen, QPainterPath, QFont
 from PySide6.QtWidgets import QWidget, QFrame, QPushButton, QHBoxLayout, QVBoxLayout, QGridLayout
 from ...lang import tr
-from ...core import tweaks, games, disk, system
+from ...core import tweaks, disk, system
 from ..theme import P
 from ..widgets import Page, label
 
@@ -166,7 +166,7 @@ class HomePage(Page):
         grid = QGridLayout()
         grid.setSpacing(12)
         self.cards = {}
-        for i, (k, t) in enumerate((('tweak', tr('Tweaks')), ('games', tr('Games')), ('color', tr('Color')))):
+        for i, (k, t) in enumerate((('boost', tr('Boost')), ('tweak', tr('Tweaks')), ('color', tr('Color')))):
             c = StatCard(t)
             c.clicked.connect(lambda k=k: win.go(k))
             self.cards[k] = c
@@ -236,15 +236,25 @@ class HomePage(Page):
             self.cards['tweak'].small.setText(tr('of {n} available', n=len(w.tweaks)))
             self.cards['color'].big.setText(tr('On') if w.s['color_on'] else tr('Off'))
             self.cards['color'].small.setText(tr('Vibrance {s}%, contrast {c}%', s=c['sat'], c=c['con']))
-            running = [g['name'] for g in w.games if games.running(g)]
-            optimized = sum(1 for g in w.games if games.original_backup(g))
-            self.cards['games'].big.setText(running[0] if running else tr('{n} optimized', n=optimized))
-            self.cards['games'].small.setText(tr('Game running') if running else tr('of {n} supported games', n=len(w.games)))
             self.status.setText(tr('{n} tweaks active · color filter {color}', n=on, color=tr('on') if w.s['color_on'] else tr('off')))
         except Exception:
             system.log_error('home cards')
+        self.update_status(w.boost_status)
         self._drives()
         self._results()
+
+    def update_status(self, st):
+        c = self.cards['boost']
+        on = self.win.s['boost']['on']
+        games = st['games'] if st else []
+        if on and games:
+            c.big.setText(games[0]['name'])
+            n = games[0]['minutes']
+            c.small.setText(tr('Boost on for {n} min', n=n) if n else tr('Boost on, game just started'))
+        else:
+            c.big.setText(tr('On') if on else tr('Off'))
+            n = (st['library'] if st else 0) + len(self.win.s['boost'].get('extra', []))
+            c.small.setText(tr('{n} games found', n=n) if on else tr('Games run without Boost'))
 
     def _tick(self):
         if not self.isVisible() or self.window().isMinimized():

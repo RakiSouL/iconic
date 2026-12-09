@@ -3,7 +3,7 @@
 #   py tools\strings.py              report: missing / unused / broken {placeholders} for each language
 #   py tools\strings.py --list       print every English text (one per line, as Python literals)
 #
-# Texts come from tr('...') calls in the code and from data files (tweaks.json, games.json) and tables
+# Texts come from tr('...') calls in the code and from data files (tweaks.json) and tables
 # (page names, presets, theme names...) that are translated with tr(variable).
 import os, sys, ast, json, re, string
 
@@ -35,14 +35,8 @@ def from_data():
     with open(os.path.join(APP, 'assets', 'tweaks.json'), encoding='utf-8') as f:
         for t in json.load(f)['tweaks']:
             out += [t['name'], t['desc']]
-    with open(os.path.join(APP, 'assets', 'games.json'), encoding='utf-8') as f:
-        for g in json.load(f)['games']:
-            if g.get('note'):
-                out.append(g['note'])
-            for c in g['controls']:
-                out.append(c['label'])
-                out += [o for o in c.get('options', []) if re.search('[A-Za-z]{2}', o)]
-    from iconic.core import tweaks, color, disk
+    from iconic.core import tweaks, color, disk, boost
+    out += list(boost.EVENTS.values())
     out += list(tweaks.CATEGORIES)
     out += list(color.PRESET_NAMES.values())
     out += [h for h in disk.HINTS.values() if h]
@@ -50,10 +44,9 @@ def from_data():
     out += [t['name'] for t in theme.THEMES.values()]
     from iconic.ui import window
     out += [name for _, name, _ in window.PAGES]
-    from iconic.ui.pages import games, settings, connection
+    from iconic.ui.pages import boost as boost_page, settings, connection
     out += list(connection.ADVICE.values()) + list(connection.KINDS.values())
-    for name, desc in list(games.PRESET_INFO.values()) + list(games.BOOST_INFO.values()):
-        out += [name, desc]
+    out += list(boost_page.PRIORITY_NAMES.values())
     out += [n for n, _ in settings.SettingsPage.TABS]
     return out
 

@@ -152,12 +152,11 @@ class ColorPage(Page):
         n = self.combo.currentText()
         if self.combo.currentIndex() <= 0 or n not in self.win.s['color_profiles']:
             return
-        if not ask(self.win, tr('Delete profile?'), tr('"{name}" will be removed. Games that use it go back to no color profile.', name=n),
+        if not ask(self.win, tr('Delete profile?'), tr('"{name}" will be removed. If Boost uses it, games go back to no color profile.', name=n),
                    tr('Delete'), tr('Cancel')):
             return
         del self.win.s['color_profiles'][n]
-        for gs in self.win.s['games'].values():
-            if isinstance(gs, dict) and gs.get('color_profile') == n:
-                gs['color_profile'] = ''
+        if self.win.s['boost'].get('color_profile') == n:
+            self.win.s['boost']['color_profile'] = ''
         cfg.save(self.win.s)
         self.load()

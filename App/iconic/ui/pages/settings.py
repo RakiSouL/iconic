@@ -394,10 +394,10 @@ class SettingsPage(Page):
         r = QHBoxLayout()
         r.setSpacing(10)
         test = QPushButton(tr('Try'))
-        test.clicked.connect(lambda: toast(tr('This is how notices look'), 'cross'))
+        test.clicked.connect(lambda: toast(tr('This is how notices look'), 'info'))
         r.addWidget(test)
         r.addWidget(self._switch('toasts', lambda on: self.win.apply_look()))
-        setting_row(l, tr('On-screen notices'), tr('A small notice at the top when a game profile starts.'), r, True)
+        setting_row(l, tr('On-screen notices'), tr('A small notice at the top, for example when Boost starts with a game.'), r, True)
         setting_row(l, tr('Give priority to games'), tr('Iconic uses less CPU while you play (low priority). Recommended.'),
                     self._switch('low_priority', system.set_priority))
         lay.addWidget(c)
@@ -453,7 +453,7 @@ class SettingsPage(Page):
         setting_row(l, tr('Data folder'), system.DATA_DIR, b, True, wrap=False)
         b = QPushButton(tr('Restore everything'))
         b.clicked.connect(self.win.restore_everything)
-        setting_row(l, tr('Put Windows and the games back as they were'), tr('Undoes the tweaks and game settings applied by Iconic.'), b)
+        setting_row(l, tr('Put Windows back as it was'), tr('Undoes the tweaks, the DNS and the game changes made by Iconic, and turns off Boost.'), b)
         lay.addWidget(c)
 
         c, l = self.card()

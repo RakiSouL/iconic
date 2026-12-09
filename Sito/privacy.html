@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Iconic privacy</title>
 <meta name="description" content="Privacy of Iconic: no account, no data collected. It only asks GitHub for updates, and runs network tests when you ask.">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#101216">
 <link rel="icon" href="img/logo.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="img/logo.png" alt="">Iconic</a>
-  <nav aria-label="Sections"><a href="./#games">Games</a><a href="./#windows">Windows</a><a href="./#tools">Tools</a><a href="./#faq">FAQ</a><a href="https://github.com/RakiSouL/iconic">GitHub</a></nav>
-  <a class="btn btn-main btn-sm" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe">Download</a>
+  <nav aria-label="Sections"><a href="./#boost">Boost</a><a href="./#tweaks">Tweaks</a><a href="./#tools">Other pages</a><a href="./#faq">FAQ</a><a href="https://github.com/RakiSouL/iconic">GitHub</a></nav>
+  <a class="btn btn-main btn-sm" href="./#download">Download</a>
 </div></header>
 <main class="wrap doc">
   <h1>Privacy</h1>
@@ -26,7 +26,7 @@
     <li>On its own, the only connection Iconic makes is the update check, from version 1.1: about once a day it asks GitHub for the number of the latest version, and if you choose to install it, it downloads the installer from GitHub and checks it before running it. No information about you or your PC is sent; GitHub sees the request like any visit (see below). You can turn it off in Settings, Data, <b>Look for updates</b>.</li>
     <li>On the Connection page, and only when you press <b>Start test</b> or <b>Test DNS</b>, Iconic pings your router and Cloudflare (1.1.1.1) and asks the DNS servers in the list (yours, Cloudflare, Google and Quad9) for the address of a few well-known sites, to measure how fast they answer. Only these test packets are sent and the results stay on your PC. If you press <b>Use</b>, Windows uses that DNS provider from then on, under its own privacy policy; <b>Back to the previous DNS</b> puts yours back.</li>
     <li>"Start with Windows" (Settings, General) creates a task in the Windows Task Scheduler that opens Iconic in the background when you sign in. Turning the option off or uninstalling Iconic removes it.</li>
-    <li>Your settings (themes, color profiles and game options) and the backups of the values it changes are stored only on your PC, in the folder %APPDATA%\Iconic. Deleting that folder removes them.</li>
+    <li>Your settings (themes, color profiles, Boost options and your list of games) and the backups of the values it changes are stored only on your PC, in the folder %APPDATA%\Iconic. Deleting that folder removes them.</li>
   </ul>
 
   <h2>This website and the downloads</h2>

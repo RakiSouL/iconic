@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Iconic: free FPS booster and game optimizer for Windows</title>
-<meta name="description" content="Free, open-source FPS booster for Windows. Potato mode for Fortnite, CS2, Apex Legends and PUBG edits each game's own settings file, textures included. Plus NVIDIA potato textures, a connection test, Windows tweaks, color filter and cleaner.">
+<title>Iconic: free Windows app for PC games</title>
+<meta name="description" content="Free, open-source Windows app. Boost gives the game you are playing priority over other programs and puts everything back when you close it. Also 36 Windows tweaks, a connection test, a color filter and a cleaner.">
 <link rel="canonical" href="https://rakisoul.github.io/iconic/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Iconic">
 <meta property="og:url" content="https://rakisoul.github.io/iconic/">
-<meta property="og:title" content="Iconic: make your games run on any PC">
-<meta property="og:description" content="Free and open-source Windows app: Potato mode for Fortnite, CS2, Apex and PUBG, NVIDIA potato textures, connection test, Windows tweaks, color filter and cleaner. Every change can be undone.">
+<meta property="og:title" content="Iconic: free Windows app for PC games">
+<meta property="og:description" content="Boost for games, 36 Windows tweaks, connection test, color filter and cleaner. Free and open source, every change can be undone.">
 <meta property="og:image" content="https://rakisoul.github.io/iconic/img/og.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="Iconic game optimizer with Potato mode">
+<meta property="og:image:alt" content="The Boost page of Iconic while a game is running">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f1115">
+<meta name="theme-color" content="#101216">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Iconic", "softwareVersion": "1.2",
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Iconic", "softwareVersion": "1.3",
  "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication",
- "description": "Free, open-source FPS booster and game optimizer for Windows.",
+ "description": "Free, open-source Windows app for PC games: game priority, Windows tweaks, connection test, color filter and cleaner.",
  "url": "https://rakisoul.github.io/iconic/", "downloadUrl": "https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe",
  "license": "https://opensource.org/licenses/MIT", "image": "https://rakisoul.github.io/iconic/img/og.png",
  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}
@@ -32,116 +32,112 @@
 
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="img/logo.png" alt="">Iconic</a>
-  <nav aria-label="Sections"><a href="#games">Games</a><a href="#windows">Windows</a><a href="#tools">Tools</a><a href="#safety">Safety</a><a href="#faq">FAQ</a><a href="https://github.com/RakiSouL/iconic">GitHub</a></nav>
-  <a class="btn btn-main btn-sm" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe">Download</a>
+  <nav aria-label="Sections"><a href="#boost">Boost</a><a href="#tweaks">Tweaks</a><a href="#tools">Other pages</a><a href="#undo">Undo</a><a href="#faq">FAQ</a><a href="https://github.com/RakiSouL/iconic">GitHub</a></nav>
+  <a class="btn btn-main btn-sm" href="#download">Download</a>
 </div></header>
 
 <main>
 <div class="wrap hero">
-  <div class="hero-text">
-    <h1>Make your games run on any PC.</h1>
-    <p class="lead">Iconic rewrites each game's own settings file, textures included, cleans up Windows and adds the tools gamers install one by one. Free, open source, and every change can be undone.</p>
-  </div>
+  <h1>Iconic</h1>
+  <p class="lead">A free Windows app for PC games. While you play, it gives the game priority over the other programs and puts everything back when you close it. It also has 36 Windows tweaks, a connection test, a screen color filter and a disk cleaner.</p>
   <div class="get">
     <a class="btn btn-main" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download for Windows</a>
     <a class="btn btn-ghost" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Windows.zip">Portable zip</a>
-    <small>Version 1.2 for Windows 10 and 11, 64-bit. In English, Italiano, Español, Français and Deutsch.</small>
   </div>
-  <div class="pic">
-    <img class="shot" src="img/games.png" width="1140" height="780" alt="Iconic with the Potato preset selected for Fortnite">
-    <div class="file" aria-label="Lines Iconic changes in Fortnite's settings file">
-      <div class="file-head"><span class="tag">Potato</span><b>GameUserSettings.ini</b><span>Fortnite, from Quality to Potato</span></div>
-      <div class="diff" id="diff"></div>
-    </div>
-  </div>
+  <ul class="specs">
+    <li>Version 1.3</li><li>Windows 10 and 11, 64-bit</li><li>English, Italiano, Español, Français, Deutsch</li><li>Open source, MIT license</li>
+  </ul>
+  <img class="shot" src="img/boost.png" width="1140" height="780" alt="The Boost page of Iconic while Fortnite is running">
 </div>
 
-<section class="band alt" id="games"><div class="wrap">
-  <div class="head">
-    <h2>Four games, tuned where their settings live.</h2>
-    <p>Iconic reads the file each game writes for its options and changes the values directly, including the ones the game menu hides. You see every line before it changes, and the original file is saved first.</p>
-  </div>
-  <div class="games">
-    <div>
-      <table class="files">
-        <thead><tr><th>Game</th><th>File Iconic edits</th><th>Options</th></tr></thead>
-        <tbody id="files"></tbody>
-      </table>
-      <p class="cap">Every game also gets Windows boosts: high CPU priority, the faster graphics card on laptops and fullscreen optimizations off. Fortnite and PUBG have an FPS limit too.</p>
+<section class="band" id="boost"><div class="wrap">
+  <h2>Boost</h2>
+  <p class="intro">Boost runs in the background. When a game opens it changes a few Windows settings, and when the game closes it puts them back. It does not touch the game files.</p>
+  <div class="two">
+    <div class="box">
+      <h3>When a game starts</h3>
+      <ul>
+        <li>The game gets high priority. You can pick above normal, or leave it as it is.</li>
+        <li>Browsers, launchers, OneDrive, Dropbox and Spotify go below normal. Discord stays as it is.</li>
+        <li>Windows switches to the High performance power plan.</li>
+        <li>The PC and the screen stay on.</li>
+        <li>If you turn it on: OBS, Streamlabs and Medal get above normal priority.</li>
+        <li>If you choose one: a color profile from the Color page turns on.</li>
+      </ul>
     </div>
-    <div>
-      <table class="matrix">
-        <thead><tr><th>Fortnite</th><th class="on">Potato</th><th>Performance</th><th>Balanced</th><th>Quality</th></tr></thead>
-        <tbody id="matrix"></tbody>
-      </table>
-      <p class="cap">What each preset sets in Fortnite. Pick one, then change any single option by hand.</p>
+    <div class="box">
+      <h3>When the game closes</h3>
+      <ul>
+        <li>Every priority goes back to the value it had.</li>
+        <li>The power plan you had comes back, unless you changed it yourself in the meantime.</li>
+        <li>Sleep and screen off work again.</li>
+        <li>If Iconic or the PC stops during a game, the next start of Iconic puts everything back.</li>
+      </ul>
     </div>
   </div>
-  <div class="facts">
-    <div><h3>Backup before the first change</h3><p>"Restore original" puts back the file exactly as it was, byte for byte.</p></div>
-    <div><h3>Lock the file</h3><p>Some games rewrite their settings on exit. Iconic can make the file read-only so yours stay.</p></div>
-    <div><h3>Potato textures on NVIDIA</h3><p>For Fortnite and Apex, one switch sets the game's NVIDIA driver profile for flat, clay-like colors, like NVIDIA Profile Inspector. One switch to undo.</p></div>
-  </div>
+  <dl class="notes">
+    <div><dt>Which programs count as games</dt><dd>Programs in the Steam, Epic, GOG, Ubisoft, Xbox, Riot and EA folders, when they open a window. You can turn off a single game or add any other program.</dd></div>
+    <div><dt>Balancer</dt><dd>When the processor is busy and a background program uses more than 15% of it for 3 seconds, its priority goes down until it calms down. The game and the window in front are never touched.</dd></div>
+    <div><dt>Games with anti-cheat</dt><dd>Some anti-cheats do not allow a priority change. Then the game keeps its priority and the rest still applies.</dd></div>
+    <div><dt>What difference it makes</dt><dd>Boost helps when other programs compete with the game for the processor: a browser with many tabs, a download, a sync. If the game is the only program running, you will not notice much.</dd></div>
+  </dl>
 </div></section>
 
-<section class="band" id="windows"><div class="wrap win">
-  <img class="shot" src="img/tweaks.png" width="1140" height="780" alt="Windows tweaks page in Iconic">
-  <div>
-    <h2>36 Windows tweaks, each one reversible.</h2>
-    <p class="mute">Turn on what you want and press Apply. Iconic saves the original values, can create a restore point first, and marks which tweaks are recommended and which need care.</p>
+<section class="band" id="tweaks"><div class="wrap">
+  <h2>Windows tweaks</h2>
+  <p class="intro">36 changes to Windows settings in 7 groups. Each one says what it does and whether it is recommended. Iconic saves the original value first and can create a restore point.</p>
+  <div class="side">
+    <img class="shot" src="img/tweaks.png" width="1140" height="780" alt="The Tweaks page of Iconic">
     <div class="cats" id="cats"></div>
   </div>
 </div></section>
 
-<section class="band alt" id="tools"><div class="wrap">
-  <div class="head">
-    <h2>And the tools you would install one by one.</h2>
-    <p>Each one is a page in the same app. A color profile can turn on by itself when a game starts and off when it closes.</p>
-  </div>
+<section class="band" id="tools"><div class="wrap">
+  <h2>Other pages</h2>
   <div class="tools">
-    <div class="tool-list" role="tablist" aria-label="Tools" id="toolList"></div>
+    <div class="tool-list" role="tablist" aria-label="Pages" id="toolList"></div>
     <div class="tool-view" id="toolView">
-      <img class="on" src="img/connection.png" width="1140" height="780" alt="Connection page in Iconic">
-      <img src="img/color.png" width="1140" height="780" alt="Color filter in Iconic">
-      <img src="img/cleaner.png" width="1140" height="780" alt="Cleaner in Iconic">
-      <img src="img/themes.png" width="1140" height="780" alt="Themes in Iconic settings">
+      <img class="on" src="img/connection.png" width="1140" height="780" alt="The Connection page of Iconic">
+      <img src="img/color.png" width="1140" height="780" alt="The Color page of Iconic">
+      <img src="img/cleaner.png" width="1140" height="780" alt="The Cleaner page of Iconic">
+      <img src="img/themes.png" width="1140" height="780" alt="Themes in the settings of Iconic">
     </div>
   </div>
 </div></section>
 
-<section class="band" id="safety"><div class="wrap">
-  <div class="head">
-    <h2>What Iconic changes, and how to undo it.</h2>
-    <p>No account and no data collected. Settings and backups stay on your PC, and one button puts everything back.</p>
-  </div>
+<section class="band" id="undo"><div class="wrap">
+  <h2>What Iconic changes and how to undo it</h2>
+  <p class="intro">Iconic has no account and sends no data. Before it changes a value it saves the original, and Settings, Data, <b>Restore everything</b> puts them all back at once. Settings and backups are in <code>%APPDATA%\Iconic</code>.</p>
   <table class="undo">
-    <thead><tr><th>Area</th><th>What changes</th><th>How to undo</th></tr></thead>
-    <tbody id="undo"></tbody>
+    <thead><tr><th>Part</th><th>What changes</th><th>How to undo</th></tr></thead>
+    <tbody id="undoRows"></tbody>
   </table>
-  <p class="note">Everything at once: Settings, Data, <b>Restore everything</b>. Your settings are in <code>%APPDATA%\Iconic</code>.</p>
 </div></section>
 
-<section class="band alt" id="faq"><div class="wrap faq">
-  <h2>Questions</h2>
+<section class="band" id="faq"><div class="wrap faq">
+  <h2>FAQ</h2>
   <div>
-    <details><summary>Windows says "Windows protected your PC". Is Iconic safe?</summary><p>Iconic is not code-signed yet, so SmartScreen does not recognize it. Choose "More info", then "Run anyway". The whole source code is public on GitHub, so anyone can check what it does.</p></details>
-    <details><summary>Why does it ask for administrator rights?</summary><p>Windows tweaks and game boosts change system settings, and Windows allows that only to administrators.</p></details>
-    <details><summary>Can I use it in games with anti-cheat?</summary><p>The game optimizer edits only the settings file the game itself writes, like changing options in its menu. The potato textures change the NVIDIA driver profile, never the game. Publishers give no official guarantees: check the rules of each game, you use Iconic at your own risk.</p></details>
-    <details><summary>Can Iconic lower my ping?</summary><p>Not to a game server: ping depends on the distance to the server and on your line. The Connection page shows where a problem is (Wi-Fi, router, line), picks the fastest DNS and turns off what Windows does with your bandwidth.</p></details>
-    <details><summary>My game is not in the list.</summary><p>The Windows tweaks, connection test, color filter and cleaner work with any game. For new games in the optimizer, ask on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a>.</p></details>
-    <details><summary>Does Iconic collect data?</summary><p>No. It has no account and keeps everything on your PC. On its own it only checks GitHub for updates, which sends nothing about you and can be turned off in Settings. The line and DNS tests run only when you press their buttons.</p></details>
-    <details><summary>Something does not work. Where do I report it?</summary><p>Open an issue on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a> and describe what happened. The file errors.txt in the data folder (Settings, Data) helps a lot.</p></details>
+    <details><summary>Windows says "Windows protected your PC". Is Iconic safe?</summary><p>Iconic is not code-signed yet, so SmartScreen does not recognize it. Choose "More info", then "Run anyway". The source code is public on GitHub, so anyone can check what it does.</p></details>
+    <details><summary>Why does it ask for administrator rights?</summary><p>Changing the priority of other programs, the power plan and Windows settings needs administrator rights.</p></details>
+    <details><summary>Can I use Boost in games with anti-cheat?</summary><p>Boost changes the priority of the game process, the same thing you can do in Task Manager, and the Windows power plan. It does not read or change the memory or the files of the game. If an anti-cheat refuses the priority change, Iconic leaves the game as it is. Publishers give no guarantees: check the rules of each game.</p></details>
+    <details><summary>Will I get more FPS?</summary><p>Only if something else was taking the processor away from the game. Boost does not change graphics settings. With many programs open, or a slow processor, the difference can be clear; on a fast PC with only the game open it is small.</p></details>
+    <details><summary>My game is not found.</summary><p>Iconic looks in the folders of the common launchers. For a game installed somewhere else, use <b>Add a game</b> on the Boost page and choose its program.</p></details>
+    <details><summary>Where is the Games page?</summary><p>Version 1.3 replaced it with Boost, which works with every game. Files changed by the old page stay as they are, and Restore everything still puts back the copies saved by older versions.</p></details>
+    <details><summary>Can Iconic lower my ping?</summary><p>Not to a game server: ping depends on the distance to the server and on your line. The Connection page shows where a problem is (Wi-Fi, router or line), finds the fastest DNS and turns off what Windows does with your bandwidth.</p></details>
+    <details><summary>Does Iconic collect data?</summary><p>No. On its own it only asks GitHub for the latest version number, which sends nothing about you and can be turned off in Settings. The line and DNS tests run only when you press their buttons.</p></details>
+    <details><summary>Something does not work. Where do I report it?</summary><p>Open an issue on <a href="https://github.com/RakiSouL/iconic/issues">GitHub</a> and describe what happened. The file errors.txt in the data folder (Settings, Data) helps.</p></details>
   </div>
 </div></section>
 
-<section class="cta"><div class="wrap">
-  <div>
-    <h2>Iconic 1.2 is free, for good.</h2>
-    <p>Installer 25 MB or portable zip 35 MB. Windows 10 and 11, 64-bit. MIT license.</p>
-  </div>
-  <div class="row">
-    <a class="btn btn-main" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download Iconic</a>
-    <a class="btn btn-ghost" href="https://github.com/RakiSouL/iconic/releases">All versions</a>
+<section class="band" id="download"><div class="wrap">
+  <h2>Download</h2>
+  <div class="files">
+    <a class="file" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Setup.exe">
+      <b>Installer</b><span>Iconic-Setup.exe, about 28 MB. Adds Iconic to the Start menu and installs new versions when you accept them.</span></a>
+    <a class="file" href="https://github.com/RakiSouL/iconic/releases/latest/download/Iconic-Windows.zip">
+      <b>Portable</b><span>Iconic-Windows.zip, about 38 MB. Unzip it anywhere and open Iconic.exe.</span></a>
+    <a class="file" href="https://github.com/RakiSouL/iconic/releases">
+      <b>All versions</b><span>Older versions and the list of changes, on GitHub.</span></a>
   </div>
 </div></section>
 </main>
@@ -149,38 +145,12 @@
 <footer><div class="wrap">
   <a class="brand" href="./"><img src="img/logo.png" alt="">Iconic</a>
   <div class="links"><a href="https://github.com/RakiSouL/iconic">Source code</a><a href="https://github.com/RakiSouL/iconic/issues">Report a problem</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="https://github.com/RakiSouL/iconic/blob/main/LICENSE">MIT license</a></div>
-  <p class="legal">Iconic is not affiliated with Microsoft, Epic Games, Valve, Electronic Arts or Krafton. Game names and trademarks belong to their owners.</p>
+  <p class="legal">Iconic is not affiliated with Microsoft, Valve, Epic Games, GOG, Ubisoft, Riot Games, Electronic Arts or NVIDIA. Names and trademarks belong to their owners.</p>
 </div></footer>
 
 <script>
 {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-
-  // Fortnite, Quality -> Potato, as Iconic writes it
-  const diff = [['PreferredRHI', 'dx12', 'dx11'], ['PreferredFeatureLevel', 'sm6', 'es31'], ['sg.ResolutionQuality', '100.000000', '67.000000'],
-    ['sg.ViewDistanceQuality', '3', '0'], ['sg.TextureQuality', '3', '0'], ['sg.ShadowQuality', '3', '0'], ['sg.GlobalIlluminationQuality', '3', '0'],
-    ['sg.ReflectionQuality', '3', '0'], ['sg.EffectsQuality', '3', '0'], ['sg.PostProcessQuality', '3', '0'], ['sg.AntiAliasingQuality', '3', '0'],
-    ['sg.FoliageQuality', '3', '0'], ['sg.ShadingQuality', '3', '0'], ['bShowGrass', 'True', 'False']];
-  document.getElementById('diff').innerHTML = diff.map(([k, o, n]) =>
-    `<div><span class="k">${esc(k)}=</span><span class="o">${esc(o)}</span><span class="n">${esc(n)}</span></div>`).join('');
-
-  const files = [['Fortnite', 'GameUserSettings.ini', 14], ['Counter-Strike 2', 'cs2_video.txt', 11], ['Apex Legends', 'videoconfig.txt', 7],
-    ['PUBG: Battlegrounds', 'GameUserSettings.ini', 10]];
-  document.getElementById('files').innerHTML = files.map(([g, f, n]) =>
-    `<tr><td>${esc(g)}</td><td>${esc(f)}</td><td>${n}</td></tr>`).join('');
-
-  // [setting, highest level, [label, level] for Potato, Performance, Balanced, Quality]
-  const matrix = [['3D resolution', 4, [['67%', 1], ['100%', 4], ['100%', 4], ['100%', 4]]],
-    ['View distance', 3, [['Near', 0], ['Epic', 3], ['Epic', 3], ['Epic', 3]]],
-    ['Textures', 3, [['Low', 0], ['Medium', 1], ['High', 2], ['Epic', 3]]],
-    ['Shadows', 3, [['Off', 0], ['Off', 0], ['Medium', 1], ['Epic', 3]]],
-    ['Effects', 3, [['Low', 0], ['Low', 0], ['Medium', 1], ['Epic', 3]]],
-    ['Post-processing', 3, [['Low', 0], ['Low', 0], ['Medium', 1], ['Epic', 3]]],
-    ['Anti-aliasing', 3, [['Off', 0], ['Off', 0], ['Medium', 1], ['Epic', 3]]],
-    ['Grass', 1, [['Off', 0], ['Off', 0], ['On', 1], ['On', 1]]]];
-  document.getElementById('matrix').innerHTML = matrix.map(([name, max, cells]) =>
-    `<tr><td>${esc(name)}</td>` + cells.map(([t, l], i) =>
-      `<td${i === 0 ? ' class="on"' : ''}>${esc(t)}<span class="lvl" aria-hidden="true">${Array.from({length: max}, (_, j) => `<i${j < l ? ' class="f"' : ''}></i>`).join('')}</span></td>`).join('') + '</tr>').join('');
 
   const cats = [[8, 'Privacy', 'Advertising ID, telemetry, web results in search, Recall and Copilot'],
     [6, 'System', 'No sponsored apps, Widgets off, End task in the taskbar, background apps'],
@@ -197,10 +167,10 @@
     color: '<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9 15a3 3 0 0 0 3 3"/>',
     cleaner: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>',
     themes: '<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/>'};
-  const tools = [['connection', 'Connection', 'A line test with ping, jitter and packet loss to your router and the internet, the fastest DNS in one click, and network tweaks.', 'connection.png'],
-    ['color', 'Color filter', 'Vibrance, contrast, brightness and temperature on any graphics card, on all screens or one monitor.', 'color.png'],
-    ['cleaner', 'Cleaner', '9 kinds of cache and temporary files, and a map of what fills each drive.', 'cleaner.png'],
-    ['themes', 'Themes', '15 themes plus Automatic, accent colors, fonts, corners and density.', 'themes.png']];
+  const tools = [['connection', 'Connection', 'Ping, jitter and packet loss to your router and to the internet, a DNS speed test, and network tweaks.'],
+    ['color', 'Color', 'Vibrance, contrast, brightness and temperature of the screen, on any graphics card.'],
+    ['cleaner', 'Cleaner', 'Temporary files and caches of 9 kinds, and what fills each drive.'],
+    ['themes', 'Themes', '15 themes plus Automatic, accent color, font, corners and spacing.']];
   const list = document.getElementById('toolList'), shots = document.querySelectorAll('#toolView img');
   list.innerHTML = tools.map(([id, name, desc], i) =>
     `<button class="tool" role="tab" data-i="${i}" aria-selected="${i === 0}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[id]}</svg><b>${esc(name)}</b><span>${esc(desc)}</span></button>`).join('');
@@ -211,14 +181,13 @@
     shots.forEach((s, i) => s.classList.toggle('on', i === +b.dataset.i));
   });
 
-  const undo = [['Game graphics', "Values in the game's own settings file", 'Restore original puts back the copy saved before the first change'],
+  const undo = [['Boost', 'Priority of the game and of some background programs, the power plan and sleep, only while a game is open', 'Goes back by itself when the game closes. Turn Boost off to stop it'],
     ['Windows tweaks', 'Registry values, services and the power plan', 'Undo one tweak or Restore all. One-off actions such as emptying temporary files cannot be undone'],
-    ['Game boosts', 'CPU priority, graphics card preference and fullscreen flag for that game', 'Turn the switch off'],
     ['Color filter', 'Screen colors through the Windows Magnification API, only while Iconic runs', 'Turn it off or close Iconic'],
-    ['Potato textures (NVIDIA)', "Texture settings in the game's NVIDIA driver profile, for Fortnite and Apex", 'Turn the switch off or Restore everything: the previous values come back'],
-    ['DNS', 'The DNS servers of the network adapter in use, only if you press Use', 'Back to the previous DNS or Restore everything: the DNS from the router or the ones you had come back'],
-    ['Cleaner', 'Deletes cache and temporary files. Never documents or programs', 'Cannot be undone, and the files are recreated when needed']];
-  document.getElementById('undo').innerHTML = undo.map(([a, w, u]) =>
+    ['DNS', 'The DNS servers of the network adapter in use, only if you press Use', 'Back to the previous DNS, or Restore everything'],
+    ['Game files (1.2 and older)', 'Older versions edited the settings file of four games and the NVIDIA driver profile', 'Restore everything puts back the copies those versions saved'],
+    ['Cleaner', 'Deletes caches and temporary files, never documents or programs', 'Cannot be undone. Windows and the apps recreate the files when needed']];
+  document.getElementById('undoRows').innerHTML = undo.map(([a, w, u]) =>
     `<tr><td>${esc(a)}</td><td>${esc(w)}</td><td${u.startsWith('Cannot') ? ' class="no"' : ''}>${esc(u)}</td></tr>`).join('');
 }
 </script>

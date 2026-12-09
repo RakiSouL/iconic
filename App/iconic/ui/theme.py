@@ -70,9 +70,10 @@ def _theme(name, mode, bg, side, card, border, text, muted, accent, accent2=None
 
 
 THEMES = {
-    'dark': _theme('Dark', 'dark', '#101216', '#14171C', '#171A20', '#252A33', '#E7E9EE', '#8A92A0', '#5B8CFF', '#9B7BFF',
+    # Dark and Light use the colors of the logo (orange to red-pink): they are the default look of Iconic
+    'dark': _theme('Dark', 'dark', '#101216', '#14171C', '#171A20', '#252A33', '#E7E9EE', '#8A92A0', '#F05A1F', '#FF2E63',
                    btn='#1D2128', btn_hover='#262B34', sw_off='#343A45', scroll='#3A404B'),
-    'light': _theme('Light', 'light', '#F5F6F8', '#EEF0F3', '#FFFFFF', '#DCE0E6', '#1B1F24', '#656D76', '#2F6FEB', '#7B5CFF',
+    'light': _theme('Light', 'light', '#F5F6F8', '#EEF0F3', '#FFFFFF', '#DCE0E6', '#1B1F24', '#656D76', '#C9460F', '#E0245E',
                     btn='#EEF0F3', btn_hover='#E3E6EB', sw_off='#C5CBD3', scroll='#C0C6CE'),
     'violet': _theme('Violet night', 'dark', '#0D0B16', '#100E1C', '#16132A', '#282244', '#F2F0FA', '#8D88A8', '#8B6CFF', '#FF5C93',
                      grad=True, side_top='#171229', card_top='#1D1936', btn='#211C38', btn_hover='#2D2650', sw_off='#332D52',
@@ -134,7 +135,7 @@ WIN_RADIUS = {'square': 4, 'soft': 12, 'round': 16, 'pill': 20}
 DENSITY = {'compact': 0.72, 'normal': 1.0, 'comfy': 1.25}
 
 # Segoe Fluent Icons / Segoe MDL2 Assets
-ICONS = {'home': '', 'tweak': '', 'games': '', 'net': '', 'color': '', 'disk': '', 'settings': '',
+ICONS = {'home': '', 'tweak': '', 'boost': '', 'net': '', 'color': '', 'disk': '', 'settings': '',
          'min': '', 'max': '', 'restore': '', 'close': '',
          'add': '', 'delete': '', 'edit': '', 'up': '', 'down': '', 'play': '',
          'stop': '', 'record': '', 'wait': '', 'text': '', 'move': '', 'scroll': '',

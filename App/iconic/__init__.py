@@ -1,14 +1,14 @@
-# Iconic - Windows tweaks, game optimizer, NVIDIA potato textures, color filter and cleaner.
+# Iconic - Boost for games, Windows tweaks, connection test, color filter and cleaner.
 #
 # Package layout
-#   iconic/core   logic only, no user interface (settings, tweaks, games, input, disk...)
+#   iconic/core   logic only, no user interface (settings, tweaks, boost, network, disk...)
 #   iconic/ui     the PySide6 interface (window, theme, widgets, one file per page in ui/pages)
 #   iconic/lang   translations (English is the source language)
 import os
 import sys
 
 APP_NAME = 'Iconic'
-VERSION = '1.2'
+VERSION = '1.3'
 
 
 def app_dir():
