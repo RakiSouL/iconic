@@ -13,6 +13,8 @@ Versioni\   I file pronti da dare agli altri: installer (Setup.exe) e zip,
 Sito\       Il sito web in inglese (HTML + CSS + screenshot in Sito\img).
             È pubblicato con GitHub Pages: ogni volta che lo carichi su GitHub
             si aggiorna da solo in un paio di minuti.
+            Se cambi style.css o un'immagine, alza il ?v=1.3 nei link delle pagine
+            (es. ?v=1.4): così i browser non usano la copia vecchia.
 
 Archivio\   La vecchia versione 0.5 com'era, solo per consultazione.
             Non serve per far funzionare Iconic: si può anche cancellare.
