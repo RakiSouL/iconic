@@ -1,6 +1,6 @@
 ICONIC - COME È ORGANIZZATA QUESTA CARTELLA
 
-App\        Il programma (versione 1.3). È l'unica cartella su cui lavorare.
+App\        Il programma (versione 1.3.1). È l'unica cartella su cui lavorare.
             Avvia.bat        avvia Iconic
             Debug.bat        avvia Iconic mostrando gli errori in una finestra
             Crea-EXE.bat     crea Iconic.exe e lo zip in Versioni

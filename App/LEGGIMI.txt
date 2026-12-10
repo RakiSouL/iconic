@@ -1,4 +1,4 @@
-ICONIC 1.3
+ICONIC 1.3.1
 
 AVVIO
 - Avvia.bat: la prima volta installa le librerie (PySide6 e psutil), poi apre Iconic.
@@ -14,6 +14,10 @@ AVVIO
   versione alza VERSION in iconic\__init__.py, poi Crea-EXE, Crea-Setup e Pubblica.
   Il file della release deve chiamarsi Iconic-Setup.exe (Pubblica.bat lo fa da solo).
 - La cartella build\ si può cancellare quando vuoi: si ricrea alla prossima build.
+
+NOVITÀ DELLA 1.3.1
+- Nuovo logo: due frecce arancioni verso l'alto su sfondo nero, al posto della "i".
+  Lo usano la finestra, la barra laterale, l'icona nella tray, l'EXE e l'installer.
 
 NOVITÀ DELLA 1.3
 - La pagina Giochi non c'è più: al suo posto c'è Boost (preso da Velox, ridotto a una pagina).

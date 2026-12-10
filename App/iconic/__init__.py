@@ -8,7 +8,7 @@ import os
 import sys
 
 APP_NAME = 'Iconic'
-VERSION = '1.3'
+VERSION = '1.3.1'
 
 
 def app_dir():
